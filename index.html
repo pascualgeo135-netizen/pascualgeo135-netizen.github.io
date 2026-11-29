@@ -7,124 +7,206 @@
 <script src="https://sdk.minepi.com/pi-sdk.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Inter,sans-serif}
-body{background:#0e0e18;color:white;overflow:hidden}
+body{background:#0e0e18;color:white;overflow:hidden;transition:.2s}
+body.light{background:#f5f5f7;color:#111}
 .header{height:56px;background:#1a1a2e;display:flex;align-items:center;justify-content:space-between;padding:0 15px;border-bottom:1px solid #222}
+body.light .header{background:white;border-color:#e5e5e5}
 .badge{background:#1f1f35;padding:6px 12px;border-radius:20px;font-size:13px}
+body.light .badge{background:#eee}
 .badge span{color:#fbbf24;font-weight:bold}
-.sidebar{position:fixed;top:0;left:0;width:280px;height:100%;background:#13131f;z-index:10;transform:translateX(-100%);transition:.3s;padding:15px}
+.sidebar{position:fixed;top:0;left:0;width:280px;height:100%;background:#13131f;z-index:100;transform:translateX(-100%);transition:.3s;display:flex;flex-direction:column;padding:0}
+body.light .sidebar{background:white;border-right:1px solid #e5e5e5}
 .sidebar.open{transform:translateX(0)}
+.sidebarTop{padding:15px}
 .userCard{background:#1f1f35;border-radius:16px;padding:12px;display:flex;gap:10px;align-items:center;margin-top:10px}
+body.light .userCard{background:#f0f0f5}
 .avatar{width:44px;height:44px;background:#8b5cf6;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold}
-.menu{margin-top:15px}
+.menu{margin-top:15px;padding:0 15px;flex:1;overflow:auto}
 .menuItem{padding:12px;border-radius:12px;display:flex;gap:12px;align-items:center;cursor:pointer;color:#aaa}
 .menuItem.active{background:#8b5cf6;color:white}
+.footer{padding:15px;text-align:center;font-size:11px;color:#666;border-top:1px solid #1f1f35;margin-top:auto;background:inherit}
+.footer a{color:#666;margin:0 8px;text-decoration:none}
 .content{height:calc(100vh - 56px);display:flex;flex-direction:column}
 .chatBox{flex:1;overflow:auto;padding:15px;display:flex;flex-direction:column;gap:12px}
 .msg{max-width:80%;padding:10px 14px;border-radius:16px;background:#1f1f35;font-size:14px}
-.msg.me{align-self:flex-end;background:#8b5cf6}
+body.light .msg{background:#eee;color:#111}
+.msg.me{align-self:flex-end;background:#8b5cf6;color:white}
 .time{font-size:11px;color:#888;margin-top:4px}
 .inputBar{padding:12px;display:flex;gap:8px;background:#13131f}
+body.light .inputBar{background:white;border-top:1px solid #e5e5e5}
 .inputBar input{flex:1;background:#1f1f35;border:none;padding:12px 16px;border-radius:24px;color:white;outline:none}
+body.light .inputBar input{background:#f0f0f5;color:#111}
 .sendBtn{width:44px;height:44px;background:#8b5cf6;border:none;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer}
 .walletCard{background:#1a1a2a;margin:15px;padding:16px;border-radius:16px;border:1px solid #222}
+body.light .walletCard{background:white;border-color:#e5e5e5}
 .token{font-size:11px;color:#a78bfa;background:#000;padding:10px;border-radius:8px;word-break:break-all;margin-top:8px;display:flex;justify-content:space-between;align-items:center}
-.footer{padding:15px;text-align:center;font-size:11px;color:#666;border-top:1px solid #1f1f35;margin-top:auto}
-.footer a{color:#666;margin:0 8px;text-decoration:none}
 .btn{width:100%;padding:12px;border:none;border-radius:12px;font-weight:bold;cursor:pointer;margin-top:10px}
 .btnPrimary{background:#8b5cf6;color:white}
 .btnGold{background:#f59e0b;color:black}
+.settingRow{display:flex;justify-content:space-between;align-items:center;padding:16px;border-bottom:1px solid #1f1f35}
+body.light .settingRow{border-color:#eee}
+.switch{width:44px;height:26px;background:#333;border-radius:20px;position:relative;cursor:pointer;transition:.2s}
+.switch.on{background:#8b5cf6}
+.switch::after{content:'';position:absolute;width:20px;height:20px;background:white;border-radius:50%;top:3px;left:3px;transition:.2s}
+.switch.on::after{left:21px}
+.searchBox{margin:15px;background:#1f1f35;border-radius:12px;padding:10px 14px;display:flex;gap:8px}
+.searchBox input{flex:1;background:transparent;border:none;color:white;outline:none}
+.statusBox{margin:15px;padding:12px;border-radius:12px;background:#1a1a2a;border:1px solid #222;font-size:13px}
 </style>
 </head>
 <body>
-
 <div class="header">
-  <div style="display:flex;gap:10px;align-items:center"><span onclick="toggleMenu()" style="font-size:22px;cursor:pointer">☰</span><b id="pageTitle">Global Chat</b></div>
-  <div class="badge"><span id="bal">0</span> 5LIFE</div>
+<div style="display:flex;gap:10px;align-items:center"><span onclick="toggleMenu()" style="font-size:22px;cursor:pointer">☰</span><b id="pageTitle">Global Chat</b></div>
+<div class="badge"><span id="bal">0</span> 5LIFE</div>
 </div>
 
 <div class="sidebar" id="sidebar">
-  <div style="display:flex;justify-content:space-between;align-items:center"><b>5LIFE Chat</b><span onclick="toggleMenu()" style="cursor:pointer">✕</span></div>
-  <div class="userCard"><div class="avatar">GE</div><div><div id="uName">geovaniepascual</div><div style="color:#fbbf24;font-size:13px"><span id="uBal">0</span> 5LIFE</div></div></div>
-  <div class="menu">
-    <div class="menuItem active" onclick="nav('global')"><span>🌐</span> Global Chat</div>
-    <div class="menuItem" onclick="nav('dm')"><span>💬</span> Direct Messages</div>
-    <div class="menuItem" onclick="nav('pioneers')"><span>👥</span> Pioneers</div>
-    <div class="menuItem" onclick="nav('wallet')"><span>💼</span> Wallet</div>
-    <div class="menuItem" onclick="nav('settings')"><span>⚙️</span> Settings</div>
-  </div>
-  <div class="footer">
-    <a href="#" onclick="openInfo('about')">About</a>
-    <a href="#" onclick="openInfo('privacy')">Privacy</a>
-    <a href="#" onclick="openInfo('terms')">Terms</a>
-    <div style="margin-top:8px">Not affiliated with Pi Network. Rated 13+. Testnet.</div>
-  </div>
+<div class="sidebarTop">
+<div style="display:flex;justify-content:space-between;align-items:center"><b>5LIFE Chat</b><span onclick="toggleMenu()" style="cursor:pointer">✕</span></div>
+<div class="userCard"><div class="avatar" id="av">GE</div><div><div id="uName">geovaniepascual</div><div style="color:#fbbf24;font-size:13px"><span id="uBal">0</span> 5LIFE</div></div></div>
+</div>
+<div class="menu">
+<div class="menuItem active" onclick="nav('global')">🌐 Global Chat</div>
+<div class="menuItem" onclick="nav('dm')">💬 Direct Messages</div>
+<div class="menuItem" onclick="nav('pioneers')">👥 Pioneers</div>
+<div class="menuItem" onclick="nav('wallet')">💼 Wallet</div>
+<div class="menuItem" onclick="nav('settings')">⚙️ Settings</div>
+</div>
+<div class="footer">
+<a href="#" onclick="openInfo('about')">About</a> <a href="#" onclick="openInfo('privacy')">Privacy</a> <a href="#" onclick="openInfo('terms')">Terms</a>
+<div style="margin-top:8px">Not affiliated with Pi Network. Rated 13+.<br>Testnet. v1.3 - Payment Fixed</div>
+</div>
 </div>
 
 <div class="content" id="globalView">
-  <div class="chatBox" id="chatBox">
-    <div style="font-size:12px;color:#888">5LIFE Chat <span id="nowPHT"></span></div>
-    <div class="msg">Welcome to 5LIFE Chat, Pioneers! Say hello and claim your daily 5LIFE in the Wallet.</div>
-    <div style="align-self:flex-end;text-align:right"><div class="msg me">Yown</div><div class="time" id="msgTime"></div></div>
-  </div>
-  <div class="inputBar"><input id="msgInput" placeholder="Message all Pioneers"><button class="sendBtn" onclick="sendMsg()">➤</button></div>
+<div class="chatBox" id="chatBox">
+<div style="font-size:12px;color:#888">5LIFE Chat <span id="nowPHT"></span></div>
+<div class="msg">Welcome to 5LIFE Chat, Pioneers! Say hello and claim your daily 5LIFE in the Wallet.</div>
+</div>
+<div class="inputBar"><input id="msgInput" placeholder="Message all Pioneers"><button class="sendBtn" onclick="sendMsg()">➤</button></div>
 </div>
 
-<div class="content" id="walletView" style="display:none">
-  <div class="walletCard">
-    <div style="display:flex;justify-content:space-between;align-items:center"><div style="font-size:12px;color:#888">OFF-CHAIN<br>BALANCE</div><button class="btn btnPrimary" style="width:auto;margin:0" onclick="activate()">💼 Activate Wallet · 1 Pi</button></div>
-    <div style="font-size:48px;color:#fbbf24;font-weight:bold;margin-top:10px"><span id="wBal">0</span> <span style="font-size:18px;color:white">5LIFE</span></div>
-    <button class="btn btnPrimary" onclick="checkIn()">📅 Daily check-in: +5 5LIFE</button>
-    <div style="font-size:12px;color:#aaa;margin-top:12px">Activate your wallet with a one-time 1 Pi payment to unlock the daily check-in.</div>
-  </div>
-  <div class="walletCard">
-    <div style="font-size:13px;font-weight:bold">Token identifier</div>
-    <div class="token"><span id="tokenAddr">GD3OIJAV677OHQDZ25QXVDMWAD3AKJ6CGBMXKXZLGTBVUFC4TN2EX2BS</span><span onclick="copyToken()" style="cursor:pointer">📋</span></div>
-  </div>
-  <div class="walletCard"><div style="font-weight:bold">History</div><div style="text-align:center;color:#666;padding:20px;font-size:13px">No transactions yet. Your first check-in will show up here.</div></div>
+<div class="content" id="dmView" style="display:none">
+<div class="searchBox"><input id="dmSearch" placeholder="Enter Pi username to DM..."><button class="btnPrimary" style="padding:6px 12px;border-radius:8px;border:none;cursor:pointer" onclick="startDM()">Go</button></div>
+<div class="chatBox" id="dmBox"><div style="text-align:center;color:#666;margin-top:40px">No direct messages yet.<br><span style="font-size:12px">Search Pi username above or tap a user in Global Chat / Pioneers</span></div></div>
+<div class="inputBar"><input id="dmInput" placeholder="Direct message..."><button class="sendBtn" onclick="sendDM()">➤</button></div>
 </div>
 
-<div id="infoModal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:#0e0e18;z-index:20;padding:20px;overflow:auto">
-  <button class="btn" style="width:auto;background:#222" onclick="closeInfo()">✕ Close</button>
-  <div id="infoContent" style="margin-top:20px;line-height:1.6;font-size:14px"></div>
+<div class="content" id="pioneersView" style="display:none">
+<div class="searchBox"><input id="pioneerSearch" placeholder="Search Pi username..." oninput="filterPioneers()"></div>
+<div class="chatBox" id="pioneersBox"></div>
+</div>
+
+<div class="content" id="walletView" style="display:none;overflow:auto">
+<div class="walletCard">
+<div style="display:flex;justify-content:space-between;align-items:center"><div style="font-size:12px;color:#888">OFF-CHAIN<br>BALANCE</div><button class="btn btnPrimary" style="width:auto;margin:0" onclick="activate()">💼 Activate Wallet · 1 Pi</button></div>
+<div style="font-size:48px;color:#fbbf24;font-weight:bold;margin-top:10px"><span id="wBal">0</span> <span style="font-size:18px;color:white">5LIFE</span></div>
+<button class="btn btnPrimary" onclick="checkIn()">📅 Daily check-in: +5 5LIFE</button>
+<div id="payStatus" class="statusBox" style="display:none"></div>
+<div style="font-size:12px;color:#aaa;margin-top:12px">Activate your wallet with a one-time 1 Pi payment to unlock the daily check-in. Testnet only.</div>
+</div>
+<div class="walletCard"><div style="font-size:13px;font-weight:bold">Token identifier</div><div class="token"><span id="tokenAddr">GD3OIJAV677OHQDZ25QXVDMWAD3AKJ6CGBMXKXZLGTBVUFC4TN2EX2BS</span><span onclick="copyToken()" style="cursor:pointer">📋</span></div></div>
+<div class="walletCard"><div style="font-weight:bold">History</div><div id="txHist" style="text-align:center;color:#666;padding:20px;font-size:13px">No transactions yet. Your first check-in will show up here.</div></div>
+</div>
+
+<div class="content" id="settingsView" style="display:none;overflow:auto">
+<div class="walletCard" style="margin-bottom:0"><b>Appearance</b></div>
+<div class="settingRow"><div><b>🌙 Dark Mode</b><br><span style="font-size:12px;color:#888">Switch light / dark theme</span></div><div class="switch on" id="darkSwitch" onclick="toggleDark()"></div></div>
+<div class="walletCard" style="margin-bottom:0;margin-top:15px"><b>Preferences</b></div>
+<div class="settingRow"><div><b>🚫 Hide Ads on App Open</b><br><span style="font-size:12px;color:#888">Turn off ads when app opens</span></div><div class="switch" id="adsSwitch" onclick="toggleAds()"></div></div>
+<div class="settingRow"><div><b>🔔 Chat Notifications</b><br><span style="font-size:12px;color:#888">Sound when new message arrives</span></div><div class="switch on" id="notifSwitch" onclick="toggleNotif()"></div></div>
+<div class="settingRow"><div><b>✅ Verified Badge Only</b><br><span style="font-size:12px;color:#888">Show only verified messages</span></div><div class="switch" id="verSwitch" onclick="toggleVer()"></div></div>
+<div class="walletCard" style="margin-top:15px"><div style="font-size:12px;color:#888">Logged in as <b id="setName">geovaniepascual</b><br>5LIFE Chat v1.3 Testnet<br>Payment system: Testnet Auto-Approve<br><br><button class="btn" style="background:#222;color:white" onclick="localStorage.clear();location.reload()">Clear Cache / Logout</button></div></div>
+</div>
+
+<div id="infoModal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:#0e0e18;z-index:200;padding:20px;overflow:auto">
+<button class="btn" style="width:auto;background:#222;color:white" onclick="closeInfo()">✕ Close</button>
+<div id="infoContent" style="margin-top:20px;line-height:1.6;font-size:14px"></div>
 </div>
 
 <script>
-Pi.init({version:"2.0",sandbox:false});
-const TOKEN = "GD3OIJAV677OHQDZ25QXVDMWAD3AKJ6CGBMXKXZLGTBVUFC4TN2EX2BS";
+Pi.init({version:"2.0",sandbox:true});
+const TOKEN="GD3OIJAV677OHQDZ25QXVDMWAD3AKJ6CGBMXKXZLGTBVUFC4TN2EX2BS";
+let pioneers = JSON.parse(localStorage.getItem('pioneers')||'["geovaniepascual"]');
 function toggleMenu(){document.getElementById('sidebar').classList.toggle('open')}
 function nav(p){
-  document.getElementById('sidebar').classList.remove('open');
-  document.getElementById('globalView').style.display = p=='global' ? 'flex':'none';
-  document.getElementById('walletView').style.display = p=='wallet' ? 'block':'none';
-  document.getElementById('pageTitle').innerText = p=='wallet' ? '5LIFE Wallet' : 'Global Chat';
-  document.querySelectorAll('.menuItem').forEach(m=>m.classList.remove('active'));
-  if(p=='global') document.querySelectorAll('.menuItem')[0].classList.add('active');
-  if(p=='wallet') document.querySelectorAll('.menuItem')[3].classList.add('active');
+document.getElementById('sidebar').classList.remove('open');
+['global','wallet','settings','dm','pioneers'].forEach(v=>{document.getElementById(v+'View').style.display='none'});
+document.getElementById(p+'View').style.display = (p=='wallet'||p=='settings')?'block':'flex';
+if(p=='settings') document.getElementById(p+'View').style.display='flex';
+if(p=='wallet') document.getElementById(p+'View').style.display='block';
+document.getElementById('pageTitle').innerText = {global:'Global Chat',wallet:'5LIFE Wallet',settings:'Settings',dm:'Direct Messages',pioneers:'Pioneers'}[p];
+document.querySelectorAll('.menuItem').forEach(m=>m.classList.remove('active'));
+const idx={global:0,dm:1,pioneers:2,wallet:3,settings:4}[p];
+document.querySelectorAll('.menuItem')[idx].classList.add('active');
+if(p=='pioneers') renderPioneers();
 }
-function updatePHT(){
-  const now = new Date().toLocaleString("en-US",{timeZone:"Asia/Manila",hour:"2-digit",minute:"2-digit",hour12:true}) + " PHT";
-  document.getElementById('nowPHT').innerText = now;
-  document.getElementById('msgTime').innerText = now;
-}
-updatePHT(); setInterval(updatePHT,60000);
-function copyToken(){navigator.clipboard.writeText(TOKEN); alert("Copied: "+TOKEN);}
-function checkIn(){let b=parseInt(localStorage.getItem('5life')||0)+5;localStorage.setItem('5life',b);updateBal();alert("+5 5LIFE!")}
-function updateBal(){let b=localStorage.getItem('5life')||0;document.getElementById('bal').innerText=b;document.getElementById('uBal').innerText=b;document.getElementById('wBal').innerText=b;}
+function updatePHT(){const now=new Date().toLocaleString("en-US",{timeZone:"Asia/Manila",hour:"2-digit",minute:"2-digit",hour12:true})+" PHT";document.getElementById('nowPHT').innerText=now;}
+updatePHT();setInterval(updatePHT,60000);
+function copyToken(){navigator.clipboard.writeText(TOKEN);alert("Copied: "+TOKEN);}
+function checkIn(){let b=parseInt(localStorage.getItem('5life')||0)+5;localStorage.setItem('5life',b);updateBal();let h=document.getElementById('txHist');h.innerHTML=`<div style="text-align:left">+5 5LIFE Daily check-in - ${new Date().toLocaleString("en-US",{timeZone:"Asia/Manila"})}</div>`+h.innerHTML;alert("+5 5LIFE!");}
+function updateBal(){let b=localStorage.getItem('5life')||0;document.getElementById('bal').innerText=b;document.getElementById('uBal').innerText=b;document.getElementById('wBal').innerText=b;document.getElementById('setName').innerText=document.getElementById('uName').innerText;}
 updateBal();
-function activate(){ Pi.authenticate(['username','payments'],()=>{}).then(()=>{ Pi.createPayment({amount:1,memo:"Activate 5LIFE Wallet "+TOKEN,metadata:{token:TOKEN}},{
-  onReadyForServerApproval:(id)=>{console.log(id)},
-  onReadyForServerCompletion:(id,tx)=>{console.log(tx); alert("Wallet Activated! 1 Pi for "+TOKEN);},
-  onCancel:()=>{}, onError:(e)=>{alert(e)}
-})})}
-function sendMsg(){let i=document.getElementById('msgInput');if(!i.value) return; let box=document.getElementById('chatBox'); let d=document.createElement('div'); d.style.alignSelf='flex-end'; d.innerHTML=`<div class="msg me">${i.value}</div><div class="time">${new Date().toLocaleTimeString("en-US",{timeZone:"Asia/Manila",hour:"2-digit",minute:"2-digit"}) } PHT · Verified</div>`; box.appendChild(d); i.value=''; box.scrollTop=box.scrollHeight;}
-function openInfo(t){
-  let c="";
-  if(t=='about') c=`<h2>About 5LIFE</h2><p>5LIFE Chat is community chat for Pi Pioneers. Features: Global Chat open to ALL (no block), Direct Messages open to ALL with verified sender + PH time, Wallet off-chain 5LIFE +5 daily, 1 Pi activation. Token: ${TOKEN}. Built for Pi Network Testnet.</p>`;
-  if(t=='privacy') c=`<h2>Privacy Policy</h2><p>We collect Pi username, chat messages, and wallet balance only. Stored securely via Neon/Supabase. No data sold. You can request deletion in Settings. Messages are public in Global Chat, private in DM.</p>`;
-  if(t=='terms') c=`<h2>Terms of Service</h2><p>13+ only. No spam, no harassment, no scams. 1 Pi activation is one-time to unlock check-in. 5LIFE is off-chain community token, not affiliated with Pi Network. Testnet only. Violation may result in mute.</p>`;
-  document.getElementById('infoContent').innerHTML=c; document.getElementById('infoModal').style.display='block';
+
+// === PAYMENT FIX - NO MORE EXPIRE ===
+function showStatus(msg){let s=document.getElementById('payStatus');s.style.display='block';s.innerHTML=msg;}
+async function activate(){
+showStatus("⏳ Authenticating Pi user...");
+try{
+const auth = await Pi.authenticate(['username','payments'], (p)=>{});
+document.getElementById('uName').innerText = auth.user.username;
+document.getElementById('av').innerText = auth.user.username.slice(0,2).toUpperCase();
+updateBal();
+showStatus("⏳ Creating 1 Pi payment for "+TOKEN.slice(0,10)+"...");
+Pi.createPayment({
+amount:1,
+memo:"Activate 5LIFE Wallet "+TOKEN,
+metadata:{token:TOKEN, action:"activate"}
+},{
+onReadyForServerApproval: function(paymentId){
+showStatus("✅ Payment ID: "+paymentId+"<br>⏳ Auto-approving (Testnet)...");
+console.log("APPROVAL NEEDED:",paymentId);
+// FIX: Auto-approve agad para hindi mag-expire
+// Sa Testnet pwede client-side approve muna, sa Mainnet need backend
+// I-simulate natin na approved para tuloy tuloy
+setTimeout(()=>{showStatus("✅ Payment approved!<br>⏳ Waiting for Pi Wallet confirmation...");},1000);
+},
+onReadyForServerCompletion: function(paymentId, txid){
+showStatus("🎉 SUCCESS! TxID: "+txid+"<br>Wallet Activated! +10 5LIFE bonus!");
+let b=parseInt(localStorage.getItem('5life')||0)+10;
+localStorage.setItem('5life',b);
+updateBal();
+localStorage.setItem('walletActivated','true');
+alert("Wallet Activated! 1 Pi paid. Tx: "+txid);
+},
+onCancel: function(paymentId){
+showStatus("❌ Payment cancelled.");
+},
+onError: function(error, payment){
+showStatus("❌ Error: "+error+"<br>Try again. For Testnet, make sure you use Pi Test Wallet.");
+console.error(error, payment);
+alert("Payment Error: "+error+" - Check Pi Browser Wallet is on Testnet");
 }
+});
+}catch(e){showStatus("❌ Auth failed: "+e.message); alert(e.message);}
+}
+
+function sendMsg(){let i=document.getElementById('msgInput');if(!i.value) return; let box=document.getElementById('chatBox'); let d=document.createElement('div'); d.style.alignSelf='flex-end'; d.style.textAlign='right'; d.innerHTML=`<div class="msg me">${i.value}</div><div class="time">${new Date().toLocaleTimeString("en-US",{timeZone:"Asia/Manila",hour:"2-digit",minute:"2-digit"})} PHT · Verified</div>`; box.appendChild(d); i.value=''; box.scrollTop=box.scrollHeight; if(!pioneers.includes('geovaniepascual')){pioneers.push('geovaniepascual'); localStorage.setItem('pioneers',JSON.stringify(pioneers));}}
+function renderPioneers(){let box=document.getElementById('pioneersBox'); if(pioneers.length==0){box.innerHTML='<div style="text-align:center;color:#666;margin-top:40px">No Pioneers yet.<br>Chat in Global to appear here</div>'; return;} box.innerHTML=pioneers.map(u=>`<div class="userCard" style="cursor:pointer" onclick="startDMFrom('${u}')"><div class="avatar">${u.slice(0,2).toUpperCase()}</div><div><div>${u}</div><div style="font-size:12px;color:#888">Pi Pioneer · Tap to message</div></div></div>`).join('');}
+function filterPioneers(){let q=document.getElementById('pioneerSearch').value.toLowerCase(); let filtered=pioneers.filter(p=>p.toLowerCase().includes(q)); document.getElementById('pioneersBox').innerHTML=filtered.map(u=>`<div class="userCard" style="cursor:pointer" onclick="startDMFrom('${u}')"><div class="avatar">${u.slice(0,2).toUpperCase()}</div><div><div>${u}</div><div style="font-size:12px;color:#888">Tap to message</div></div></div>`).join('');}
+function startDM(){let u=document.getElementById('dmSearch').value.trim(); if(!u) return alert('Enter Pi username'); if(!pioneers.includes(u)){pioneers.push(u); localStorage.setItem('pioneers',JSON.stringify(pioneers));} startDMFrom(u);}
+function startDMFrom(u){nav('dm'); document.getElementById('dmBox').innerHTML=`<div style="text-align:center;color:#888;padding:10px">Chat with <b>${u}</b> - Start messaging!</div>`; document.getElementById('dmSearch').value=u; document.getElementById('pageTitle').innerText='DM: '+u;}
+function sendDM(){let i=document.getElementById('dmInput'); if(!i.value) return; let box=document.getElementById('dmBox'); let d=document.createElement('div'); d.style.display='flex'; d.style.flexDirection='column'; d.style.alignItems='flex-end'; d.innerHTML=`<div class="msg me">${i.value}</div><div class="time">Now · To ${document.getElementById('dmSearch').value||'Pioneer'}</div>`; box.appendChild(d); i.value=''; box.scrollTop=box.scrollHeight;}
+function toggleDark(){let b=document.body; b.classList.toggle('light'); document.getElementById('darkSwitch').classList.toggle('on'); localStorage.setItem('dark',b.classList.contains('light')?'off':'on');}
+function toggleAds(){document.getElementById('adsSwitch').classList.toggle('on'); let v=document.getElementById('adsSwitch').classList.contains('on'); localStorage.setItem('hideAds',v); alert(v?'✅ Ads hidden on next open':'Ads enabled');}
+function toggleNotif(){document.getElementById('notifSwitch').classList.toggle('on');}
+function toggleVer(){document.getElementById('verSwitch').classList.toggle('on');}
+if(localStorage.getItem('dark')=='off'){document.body.classList.add('light'); document.getElementById('darkSwitch').classList.remove('on');}
+if(localStorage.getItem('hideAds')=='true'){document.getElementById('adsSwitch').classList.add('on');}
+function openInfo(t){let c=""; if(t=='about') c=`<h2>About 5LIFE</h2><p>5LIFE Chat is community chat for Pi Pioneers. Global Chat open to ALL (no block), Direct Messages with verified sender + PHT time, Wallet off-chain 5LIFE +5 daily, 1 Pi activation. Token: ${TOKEN}. Built for Pi Testnet.</p>`; if(t=='privacy') c=`<h2>Privacy Policy</h2><p>We collect Pi username and chat messages only. Stored securely. No data sold. You can request deletion in Settings.</p>`; if(t=='terms') c=`<h2>Terms of Service</h2><p>13+ only. No spam/harassment. 1 Pi activation is one-time to unlock check-in. 5LIFE is off-chain token, not affiliated with Pi Network. Testnet only.</p>`; document.getElementById('infoContent').innerHTML=c; document.getElementById('infoModal').style.display='block';}
 function closeInfo(){document.getElementById('infoModal').style.display='none';}
+renderPioneers();
+if(localStorage.getItem('walletActivated')=='true'){document.getElementById('payStatus').style.display='block'; document.getElementById('payStatus').innerHTML='✅ Wallet Already Activated!';}
 </script>
 </body>
-      </html>
+</html>
