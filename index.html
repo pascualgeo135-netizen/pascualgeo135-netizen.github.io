@@ -32,7 +32,7 @@ body{background:#0e0e18;color:#fff;overflow:hidden}body.light{background:#f5f5f7
 .switch{width:44px;height:26px;background:#333;border-radius:20px;position:relative;cursor:pointer}.switch.on{background:#8b5cf6}
 .switch::after{content:'';position:absolute;width:20px;height:20px;background:#fff;border-radius:50%;top:3px;left:3px;transition:.2s}.switch.on::after{left:21px}
 .searchBox{margin:15px;background:#1f1f35;border-radius:12px;padding:10px 14px;display:flex;gap:8px}.searchBox input{flex:1;background:transparent;border:none;color:#fff;outline:none}
-.statusBox{margin:15px;padding:12px;border-radius:12px;background:#1a1a2a;border:1px solid #222;font-size:13px}
+.statusBox{margin:15px;padding:12px;border-radius:12px;background:#1a1a2a;border:1px solid #222;font-size:13px;word-break:break-all}
 </style>
 </head>
 <body>
@@ -47,7 +47,7 @@ body{background:#0e0e18;color:#fff;overflow:hidden}body.light{background:#f5f5f7
 <div class="menuItem" onclick="nav('wallet')">💼 Wallet</div>
 <div class="menuItem" onclick="nav('settings')">⚙️ Settings</div>
 </div>
-<div class="footer"><a href="#" onclick="openInfo('about')">About</a><a href="#" onclick="openInfo('privacy')">Privacy</a><a href="#" onclick="openInfo('terms')">Terms</a><div style="margin-top:8px">App Wallet: GBRC3...SXCLM TESTNET<br>Not affiliated with Pi. 13+<br>v1.9 TESTNET FIX</div></div>
+<div class="footer"><a href="#" onclick="openInfo('about')">About</a><a href="#" onclick="openInfo('privacy')">Privacy</a><a href="#" onclick="openInfo('terms')">Terms</a><div style="margin-top:8px">App Wallet: GBRC3...SXCLM TESTNET<br>Not affiliated with Pi. 13+<br>v2.0 A2U FINAL FIX</div></div>
 </div>
 <div class="content" id="globalView"><div class="chatBox" id="chatBox"><div style="font-size:12px;color:#888">5LIFE Chat <span id="nowPHT"></span> TESTNET</div><div class="msg">Welcome Pioneers! TESTNET MODE - Test A2U to pass Mainnet req.</div></div><div class="inputBar"><input id="msgInput" placeholder="Message all Pioneers"><button class="sendBtn" onclick="sendMsg()">➤</button></div></div>
 <div class="content" id="dmView" style="display:none"><div class="searchBox"><input id="dmSearch" placeholder="Enter Pi username..."><button onclick="startDM()" style="background:#8b5cf6;color:#fff;border:none;padding:6px 12px;border-radius:8px">Go</button></div><div class="chatBox" id="dmBox"><div style="text-align:center;color:#666;margin-top:40px">No DMs yet.</div></div><div class="inputBar"><input id="dmInput" placeholder="Direct message..."><button class="sendBtn" onclick="sendDM()">➤</button></div></div>
@@ -56,7 +56,7 @@ body{background:#0e0e18;color:#fff;overflow:hidden}body.light{background:#f5f5f7
 <div class="walletCard"><div style="display:flex;justify-content:space-between;align-items:center"><div style="font-size:12px;color:#888">TESTNET<br>BALANCE</div><button id="activateBtn" class="btn btnPrimary" style="width:auto;padding:10px 14px;border-radius:12px" onclick="activate()">💼 Activate (1 Test Pi)</button></div>
 <div style="font-size:48px;color:#fbbf24;font-weight:bold;margin-top:10px"><span id="wBal">0</span> <span style="font-size:18px;color:#fff">5LIFE</span></div>
 <button id="checkInBtn" class="btn btnPrimary" onclick="checkIn()">📅 Daily check-in: +5 5LIFE</button>
-<button id="a2uBtn" class="btn" style="background:#22c55e;color:#fff;margin-top:12px" onclick="testA2U()">🧪 TEST A2U - Send 1 Test-Pi to Me (For 5 wallets req)</button>
+<button id="a2uBtn" class="btn" style="background:#22c55e;color:#fff;margin-top:12px" onclick="testA2U()">🧪 TEST A2U - Send 0.1 Test-Pi to Me (For 5 wallets req)</button>
 <div id="a2uStatus" class="statusBox" style="display:none"></div>
 <div id="payStatus" class="statusBox" style="display:none"></div>
 <div style="font-size:12px;color:#aaa;margin-top:12px">App Wallet: GBRC3L56XKGN2QBO37XERUOQNNIQW6YQLIZRJX45YPRQDBHWCGBSXCLM (TESTNET)<br>Tested: <span id="a2uCount">0/5</span> <span id="a2uList" style="color:#22c55e"></span></div></div>
@@ -66,7 +66,7 @@ body{background:#0e0e18;color:#fff;overflow:hidden}body.light{background:#f5f5f7
 <div class="content" id="settingsView" style="display:none;overflow:auto">
 <div class="walletCard" style="margin-bottom:0"><b>Appearance</b></div><div class="settingRow"><div><b>🌙 Dark Mode</b></div><div class="switch on" id="darkSwitch" onclick="toggleDark()"></div></div>
 <div class="walletCard" style="margin-bottom:0;margin-top:15px"><b>Preferences</b></div><div class="settingRow"><div><b>🚫 Hide Ads on App Open</b></div><div class="switch" id="adsSwitch" onclick="toggleAds()"></div></div><div class="settingRow"><div><b>🔔 Chat Notifications</b></div><div class="switch on" id="notifSwitch" onclick="toggleNotif()"></div></div>
-<div class="walletCard" style="margin-top:15px"><div style="font-size:12px;color:#888">Logged as <b id="setName">geovaniepascual</b><br>v1.9 TESTNET FIX<br><button class="btn" style="background:#222;color:#fff" onclick="localStorage.clear();location.reload()">Clear Cache</button></div></div>
+<div class="walletCard" style="margin-top:15px"><div style="font-size:12px;color:#888">Logged as <b id="setName">geovaniepascual</b><br>v2.0 A2U FINAL FIX<br><button class="btn" style="background:#222;color:#fff" onclick="localStorage.clear();location.reload()">Clear Cache</button></div></div>
 </div>
 <div id="infoModal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:#0e0e18;z-index:200;padding:20px;overflow:auto"><button class="btn" style="width:auto;background:#222;color:#fff" onclick="closeInfo()">✕ Close</button><div id="infoContent" style="margin-top:20px"></div></div>
 <script>
@@ -131,32 +131,43 @@ onError: (e)=>{document.getElementById('payStatus').innerHTML='❌ Error: '+e;bt
 }
 
 async function testA2U(){
-let status=document.getElementById('a2uStatus');
-status.style.display='block';
-status.innerHTML="⏳ Authenticating for A2U...";
-try{
-const auth=await Pi.authenticate(['username'],()=>{});
-const uid=auth.user.uid;
-const username=auth.user.username;
-status.innerHTML=`⏳ Sending 1 Test-Pi FROM App Wallet TO ${username} (${uid})...<br>Using TESTNET API`;
-const res=await fetch(`${API_BASE}/v2/payments`,{
-method:'POST',
-headers:{'Authorization':`Key ${PI_API_KEY}`,'Content-Type':'application/json'},
-body: JSON.stringify({amount:1,memo:"5LIFE A2U Test - Mainnet Requirement",metadata:{type:"a2u_test"},uid:uid})
-});
-const payment=await res.json();
-if(!res.ok) throw new Error(JSON.stringify(payment));
-status.innerHTML=`Payment created: ${payment.identifier}<br>⏳ Submitting on TESTNET...`;
-await fetch(`${API_BASE}/v2/payments/${payment.identifier}/submit`,{method:'POST',headers:{'Authorization':`Key ${PI_API_KEY}`,'Content-Type':'application/json'},body:JSON.stringify({})});
-await fetch(`${API_BASE}/v2/payments/${payment.identifier}/complete`,{method:'POST',headers:{'Authorization':`Key ${PI_API_KEY}`,'Content-Type':'application/json'},body:JSON.stringify({txid:payment.identifier})});
-status.innerHTML=`🎉 A2U SUCCESS! 1 Test-Pi sent to ${username}!<br>PaymentID: ${payment.identifier}<br>Check Pi Wallet TESTNET!`;
-let tested=JSON.parse(localStorage.getItem('a2u_tested')||'[]');
-if(!tested.includes(username)){tested.push(username);localStorage.setItem('a2u_tested',JSON.stringify(tested));}
-updateBal();
-document.getElementById('txHist').innerHTML=`<div style="text-align:left">✅ A2U 1 Pi to ${username} - ${payment.identifier} - ${new Date().toLocaleString("en-US",{timeZone:"Asia/Manila"})}</div>`+document.getElementById('txHist').innerHTML;
-alert(`A2U OK! ${tested.length}/5 unique: ${tested.join(', ')}`);
-if(tested.length>=5) alert("🎉 5/5 DONE! Pwede ka na mag-apply sa Mainnet! Check Developer Portal!");
-}catch(e){status.innerHTML="❌ A2U Error: "+e;}
+  let status=document.getElementById('a2uStatus');
+  status.style.display='block';
+  status.innerHTML="⏳ Authenticating for A2U...";
+  try{
+    const auth=await Pi.authenticate(['username'],()=>{});
+    const uid=auth.user.uid;
+    const username=auth.user.username;
+    status.innerHTML=`⏳ Creating A2U Payment FROM GBRC3 TO ${username}...<br>Using TESTNET API`;
+
+    const res=await fetch(`${API_BASE}/v2/payments`,{
+      method:'POST',
+      headers:{'Authorization':`Key ${PI_API_KEY}`,'Content-Type':'application/json'},
+      body: JSON.stringify({amount:0.1,memo:"5LIFE A2U Test",metadata:{type:"a2u_test"},uid:uid})
+    });
+    const payment=await res.json();
+    if(!res.ok) throw new Error(JSON.stringify(payment));
+
+    status.innerHTML=`✅ Created: ${payment.identifier}<br>⏳ Completing A2U...`;
+
+    const completeRes = await fetch(`${API_BASE}/v2/payments/${payment.identifier}/complete`,{
+      method:'POST',
+      headers:{'Authorization':`Key ${PI_API_KEY}`,'Content-Type':'application/json'},
+      body: JSON.stringify({txid: payment.identifier})
+    });
+    const completed = await completeRes.json();
+    if(!completeRes.ok) throw new Error(JSON.stringify(completed));
+
+    status.innerHTML=`🎉 A2U SUCCESS! 0.1 Test-Pi sent to ${username}!<br>ID: ${payment.identifier}<br>Payment Completed!`;
+    let tested=JSON.parse(localStorage.getItem('a2u_tested')||'[]');
+    if(!tested.includes(username)){tested.push(username);localStorage.setItem('a2u_tested',JSON.stringify(tested));}
+    updateBal();
+    document.getElementById('txHist').innerHTML=`<div style="text-align:left">✅ A2U 0.1 Pi to ${username} - ${payment.identifier}</div>`+document.getElementById('txHist').innerHTML;
+    alert(`A2U OK! ${tested.length}/5: ${tested.join(', ')}`);
+    if(tested.length>=5) alert("🎉 5/5 DONE! Pwede ka na mag-apply sa Mainnet!");
+  }catch(e){
+    status.innerHTML="❌ A2U Error: "+e;
+  }
 }
 
 function checkIn(){
@@ -177,7 +188,7 @@ function sendDM(){let i=document.getElementById('dmInput');if(!i.value)return;le
 function toggleDark(){document.body.classList.toggle('light');document.getElementById('darkSwitch').classList.toggle('on');localStorage.setItem('dark',document.body.classList.contains('light')?'off':'on');}
 function toggleAds(){document.getElementById('adsSwitch').classList.toggle('on');localStorage.setItem('hideAds',document.getElementById('adsSwitch').classList.contains('on'));}
 function toggleNotif(){document.getElementById('notifSwitch').classList.toggle('on');}
-function openInfo(t){let c="";if(t=='about')c=`<h2>About</h2><p>5LIFE Chat TESTNET - GBRC3...SXCLM A2U Ready v1.9</p>`;if(t=='privacy')c=`<h2>Privacy</h2><p>Local storage only.</p>`;if(t=='terms')c=`<h2>Terms</h2><p>13+, Testnet.</p>`;document.getElementById('infoContent').innerHTML=c;document.getElementById('infoModal').style.display='block';}
+function openInfo(t){let c="";if(t=='about')c=`<h2>About</h2><p>5LIFE Chat TESTNET - GBRC3...SXCLM A2U Ready v2.0</p>`;if(t=='privacy')c=`<h2>Privacy</h2><p>Local storage only.</p>`;if(t=='terms')c=`<h2>Terms</h2><p>13+, Testnet.</p>`;document.getElementById('infoContent').innerHTML=c;document.getElementById('infoModal').style.display='block';}
 function closeInfo(){document.getElementById('infoModal').style.display='none';}
 renderPioneers();updateBal();
 if(localStorage.getItem('walletActivated')=='true'){let btn=document.getElementById('activateBtn');btn.innerText="✅ Wallet Activated";btn.disabled=true;document.getElementById('payStatus').style.display='block';document.getElementById('payStatus').innerHTML='✅ Wallet Activated - GBRC3...SXCLM ✓';}
@@ -186,4 +197,4 @@ if(localStorage.getItem('dark')=='off'){document.body.classList.add('light');doc
 if(localStorage.getItem('hideAds')=='true'){document.getElementById('adsSwitch').classList.add('on');}
 </script>
 </body>
-                                                                               </html>
+</html>
