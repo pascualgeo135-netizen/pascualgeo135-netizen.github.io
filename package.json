@@ -1,4 +1,5 @@
 {
-  "name": "fivelife-vercel",
-  "version": "5.1.0"
+  "name": "fivelife-vercel-backend",
+  "version": "5.1.0",
+  "dependencies": {}
 }
