@@ -22,8 +22,7 @@ app.post('/approve', async (req,res)=>{
     });
     const data=await r.json();
     console.log("Approve response:",JSON.stringify(data));
-    if(!r.ok) return res.status(r.status).json(data);
-    res.json(data);
+    res.status(r.status).json(data);
   }catch(e){ console.log(e); res.status(500).json({error:e.message}); }
 });
 
@@ -38,35 +37,27 @@ app.post('/complete', async (req,res)=>{
     });
     const data=await r.json();
     console.log("Complete response:",JSON.stringify(data));
-    if(!r.ok) return res.status(r.status).json(data);
-    res.json(data);
+    res.status(r.status).json(data);
   }catch(e){ console.log(e); res.status(500).json({error:e.message}); }
 });
 
 app.post('/a2u', async (req,res)=>{
   try{
     const {uid}=req.body;
-    console.log("A2U attempt UID:",uid);
+    console.log("A2U UID:",uid);
     const r=await fetch(`${PI_BASE}/v2/payments`,{
       method:'POST',
       headers:{'Authorization':`Key ${PI_KEY}`,'Content-Type':'application/json'},
-      body:JSON.stringify({
-        amount:0.1,
-        memo:"5LIFE A2U Test 0.1",
-        metadata:{purpose:"a2u_test"},
-        uid:uid
-      })
+      body:JSON.stringify({amount:0.1,memo:"5LIFE A2U Test",metadata:{purpose:"a2u"},uid:uid})
     });
     const data=await r.json();
-    console.log("Pi A2U raw response:",JSON.stringify(data));
-    console.log("Status:",r.status);
-    if(!r.ok) return res.status(r.status).json(data);
-    res.json(data);
+    console.log("Pi A2U response:",JSON.stringify(data));
+    res.status(r.status).json(data);
   }catch(e){
-    console.log("A2U exception:",e);
+    console.log("A2U error:",e);
     res.status(500).json({error:e.message});
   }
 });
 
 const PORT=process.env.PORT||3000;
-app.listen(PORT,()=>console.log("Backend LIVE on "+PORT));
+app.listen(PORT,()=>console.log("Backend LIVE "+PORT));
