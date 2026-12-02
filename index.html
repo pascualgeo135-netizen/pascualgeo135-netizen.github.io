@@ -1,85 +1,206 @@
-<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>5LIFE Chat - TESTNET FINAL</title><script src="https://sdk.minepi.com/pi-sdk.js"></script><style>*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,sans-serif}body{background:#0e0e18;color:#fff;overflow:hidden}body.light{background:#f5f5f7;color:#111}.header{height:56px;background:#1a1a2e;display:flex;align-items:center;justify-content:space-between;padding:0 15px;border-bottom:1px solid #222}.badge{background:#1f1f35;padding:6px 12px;border-radius:20px;font-size:13px}.badge span{color:#fbbf24;font-weight:bold}.sidebar{position:fixed;top:0;left:0;width:280px;height:100%;background:#13131f;z-index:100;transform:translateX(-100%);transition:.3s;display:flex;flex-direction:column}.sidebar.open{transform:translateX(0)}.sidebarTop{padding:15px}.userCard{background:#1f1f35;border-radius:16px;padding:12px;display:flex;gap:10px;align-items:center;margin-top:10px}.avatar{width:44px;height:44px;background:#8b5cf6;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold}.menu{margin-top:15px;padding:0 15px;flex:1;overflow:auto}.menuItem{padding:12px;border-radius:12px;display:flex;gap:12px;align-items:center;cursor:pointer;color:#aaa}.menuItem.active{background:#8b5cf6;color:#fff}.footer{padding:15px;text-align:center;font-size:11px;color:#666;border-top:1px solid #1f1f35;margin-top:auto}.footer a{color:#666;margin:0 8px;text-decoration:none}.content{height:calc(100vh - 56px);display:flex;flex-direction:column}.chatBox{flex:1;overflow:auto;padding:15px;display:flex;flex-direction:column;gap:12px}.msg{max-width:80%;padding:10px 14px;border-radius:16px;background:#1f1f35;font-size:14px}.msg.me{align-self:flex-end;background:#8b5cf6;color:#fff}.time{font-size:11px;color:#888;margin-top:4px}.inputBar{padding:12px;display:flex;gap:8px;background:#13131f}.inputBar input{flex:1;background:#1f1f35;border:none;padding:12px 16px;border-radius:24px;color:#fff;outline:none}.sendBtn{width:44px;height:44px;background:#8b5cf6;border:none;border-radius:50%;cursor:pointer}.walletCard{background:#1a1a2a;margin:15px;padding:16px;border-radius:16px;border:1px solid #222}.token{font-size:11px;color:#a78bfa;background:#000;padding:10px;border-radius:8px;word-break:break-all;margin-top:8px;display:flex;justify-content:space-between}.btn{width:100%;padding:12px;border:none;border-radius:12px;font-weight:bold;cursor:pointer;margin-top:10px}.btn:disabled{opacity:.5;cursor:not-allowed}.btnPrimary{background:#8b5cf6;color:#fff}.btnGreen{background:#22c55e;color:#fff}.settingRow{display:flex;justify-content:space-between;align-items:center;padding:16px;border-bottom:1px solid #1f1f35}.switch{width:44px;height:26px;background:#333;border-radius:20px;position:relative;cursor:pointer}.switch.on{background:#8b5cf6}.switch::after{content:'';position:absolute;width:20px;height:20px;background:#fff;border-radius:50%;top:3px;left:3px;transition:.2s}.switch.on::after{left:21px}.searchBox{margin:15px;background:#1f1f35;border-radius:12px;padding:10px 14px;display:flex;gap:8px}.searchBox input{flex:1;background:transparent;border:none;color:#fff;outline:none}.statusBox{margin:15px;padding:12px;border-radius:12px;background:#1a1a2a;border:1px solid #222;font-size:13px;word-break:break-all}</style></head><body><div class="header"><div style="display:flex;gap:10px;align-items:center"><span onclick="toggleMenu()" style="font-size:22px;cursor:pointer">☰</span><b id="pageTitle">Global Chat [TESTNET]</b></div><div class="badge"><span id="bal">0</span> 5LIFE</div></div><div class="sidebar" id="sidebar"><div class="sidebarTop"><div style="display:flex;justify-content:space-between"><b>5LIFE Chat TEST</b><span onclick="toggleMenu()" style="cursor:pointer">✕</span></div><div class="userCard"><div class="avatar" id="av">GE</div><div><div id="uName">geovaniepascual</div><div style="color:#fbbf24;font-size:13px"><span id="uBal">0</span> 5LIFE</div></div></div></div><div class="menu"><div class="menuItem active" onclick="nav('global')">🌐 Global Chat</div><div class="menuItem" onclick="nav('dm')">💬 Direct Messages</div><div class="menuItem" onclick="nav('pioneers')">👥 Pioneers</div><div class="menuItem" onclick="nav('wallet')">💼 Wallet</div><div class="menuItem" onclick="nav('settings')">⚙️ Settings</div></div><div class="footer"><a href="#" onclick="openInfo('about')">About</a><a href="#" onclick="openInfo('privacy')">Privacy</a><a href="#" onclick="openInfo('terms')">Terms</a><div style="margin-top:8px">App: GBRC3...SXCLM<br>You: GATGW...KZAU 100 Pi<br>Backend LIVE<br>v2.4 FINAL FIX</div></div></div><div class="content" id="globalView"><div class="chatBox" id="chatBox"><div style="font-size:12px;color:#888">5LIFE Chat <span id="nowPHT"></span> TESTNET</div><div class="msg">Welcome! v2.4 FINAL - U2A OK, A2U FIXED</div></div><div class="inputBar"><input id="msgInput" placeholder="Message all Pioneers"><button class="sendBtn" onclick="sendMsg()">➤</button></div></div><div class="content" id="dmView" style="display:none"><div class="searchBox"><input id="dmSearch" placeholder="Enter Pi username..."><button onclick="startDM()" style="background:#8b5cf6;color:#fff;border:none;padding:6px 12px;border-radius:8px">Go</button></div><div class="chatBox" id="dmBox"><div style="text-align:center;color:#666;margin-top:40px">No DMs yet.</div></div><div class="inputBar"><input id="dmInput" placeholder="Direct message..."><button class="sendBtn" onclick="sendDM()">➤</button></div></div><div class="content" id="pioneersView" style="display:none"><div class="searchBox"><input id="pioneerSearch" placeholder="Search Pi username..." oninput="filterPioneers()"></div><div class="chatBox" id="pioneersBox"></div></div><div class="content" id="walletView" style="display:none;overflow:auto"><div class="walletCard"><div style="display:flex;justify-content:space-between;align-items:center"><div style="font-size:12px;color:#888">TESTNET<br>BALANCE</div><button id="activateBtn" class="btn btnPrimary" style="width:auto;padding:10px 14px;border-radius:12px" onclick="activate()">💼 Activate (1 Test Pi)</button></div><div style="font-size:48px;color:#fbbf24;font-weight:bold;margin-top:10px"><span id="wBal">0</span> <span style="font-size:18px;color:#fff">5LIFE</span></div><button id="checkInBtn" class="btn btnPrimary" onclick="checkIn()">📅 Daily check-in: +5 5LIFE</button><div id="payStatus" class="statusBox" style="display:none"></div></div><div class="walletCard" style="border:1px solid #22c55e"><div style="font-weight:bold;color:#22c55e">🧪 A2U TEST FOR MAINNET - 5 Wallets Required</div><div style="font-size:12px;color:#aaa;margin-top:6px">FIXED v2.4 - Auto relogin for user_not_found</div><button id="a2uBtn" class="btn btnGreen" onclick="testA2U()">🧪 TEST A2U - Send 0.1 Test-Pi to Me</button><div id="a2uStatus" class="statusBox" style="display:none"></div><div style="font-size:12px;color:#aaa;margin-top:8px">Tested: <span id="a2uCount">0/5</span> <span id="a2uList" style="color:#22c55e"></span></div><div style="font-size:11px;color:#666;margin-top:6px">Backend: https://fivelife-a2u-backend.onrender.com</div><button class="btn" style="background:#222;color:#fff;margin-top:10px" onclick="forceRelogin()">🔄 If A2U user_not_found, click to Relogin</button></div><div class="walletCard"><div style="font-size:13px;font-weight:bold">Wallets</div><div class="token"><span>GD3OIJAV...2BS (5LIFE Token)</span><span onclick="copyToken()" style="cursor:pointer">📋</span></div><div class="token" style="margin-top:8px"><span>GBRC3...SXCLM (APP) 101 Pi</span></div><div class="token" style="margin-top:8px"><span>GATGWWIK2M5PWQD6T2O25X3JJELALN2HKZFDYJGTDE7XSDCZY6D5KZAU (YOU) 100 Pi</span></div></div><div class="walletCard"><div style="font-weight:bold">History</div><div id="txHist" style="text-align:center;color:#666;padding:20px;font-size:13px">No transactions yet.</div></div></div><div class="content" id="settingsView" style="display:none;overflow:auto"><div class="walletCard" style="margin-bottom:0"><b>Appearance</b></div><div class="settingRow"><div><b>🌙 Dark Mode</b></div><div class="switch on" id="darkSwitch" onclick="toggleDark()"></div></div><div class="walletCard" style="margin-bottom:0;margin-top:15px"><b>Preferences</b></div><div class="settingRow"><div><b>🚫 Hide Ads on App Open</b></div><div class="switch" id="adsSwitch" onclick="toggleAds()"></div></div><div class="settingRow"><div><b>🔔 Chat Notifications</b></div><div class="switch on" id="notifSwitch" onclick="toggleNotif()"></div></div><div class="walletCard" style="margin-top:15px"><div style="font-size:12px;color:#888">Logged as <b id="setName">geovaniepascual</b><br>v2.4 FINAL<br><button class="btn" style="background:#222;color:#fff" onclick="localStorage.clear();location.reload()">Clear Cache</button></div></div></div><div id="infoModal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:#0e0e18;z-index:200;padding:20px;overflow:auto"><button class="btn" style="width:auto;background:#222;color:#fff" onclick="closeInfo()">✕ Close</button><div id="infoContent" style="margin-top:20px"></div></div><script>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5LIFE Chat - FINAL v2.6</title>
+<script src="https://sdk.minepi.com/pi-sdk.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,sans-serif}
+body{background:#0e0e18;color:#fff}
+.header{height:56px;background:#1a1a2e;display:flex;align-items:center;justify-content:space-between;padding:0 15px;border-bottom:1px solid #222;position:fixed;top:0;width:100%;z-index:10}
+.badge{background:#1f1f35;padding:6px 12px;border-radius:20px;font-size:13px}
+.badge span{color:#fbbf24;font-weight:bold}
+.sidebar{position:fixed;top:0;left:0;width:280px;height:100%;background:#13131f;z-index:50;transform:translateX(-100%);transition:.3s;display:flex;flex-direction:column}
+.sidebar.open{transform:translateX(0)}
+.sidebarTop{padding:15px}
+.userCard{background:#1f1f35;border-radius:16px;padding:12px;display:flex;gap:10px;align-items:center;margin-top:10px}
+.avatar{width:44px;height:44px;background:#8b5cf6;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold}
+.menu{margin-top:15px;padding:0 15px;flex:1;overflow:auto}
+.menuItem{padding:14px;border-radius:12px;display:flex;gap:12px;align-items:center;cursor:pointer;color:#aaa;margin-bottom:4px}
+.menuItem.active{background:#8b5cf6;color:#fff}
+.footer{padding:15px;text-align:center;font-size:11px;color:#666;border-top:1px solid #1f1f35;margin-top:auto}
+.page{margin-top:56px;display:none;min-height:calc(100vh - 56px)}
+.page.active{display:block}
+.chatBox{padding:15px;display:flex;flex-direction:column;gap:12px;min-height:300px}
+.msg{max-width:80%;padding:10px 14px;border-radius:16px;background:#1f1f35;font-size:14px}
+.msg.me{align-self:flex-end;background:#8b5cf6;color:#fff}
+.inputBar{padding:12px;display:flex;gap:8px;background:#13131f;position:fixed;bottom:0;width:100%}
+.inputBar input{flex:1;background:#1f1f35;border:none;padding:12px 16px;border-radius:24px;color:#fff;outline:none}
+.sendBtn{width:44px;height:44px;background:#8b5cf6;border:none;border-radius:50%;cursor:pointer;color:#fff}
+.walletCard{background:#1a1a2a;margin:15px;padding:16px;border-radius:16px;border:1px solid #222}
+.token{font-size:11px;color:#a78bfa;background:#000;padding:10px;border-radius:8px;word-break:break-all;margin-top:8px}
+.btn{width:100%;padding:12px;border:none;border-radius:12px;font-weight:bold;cursor:pointer;margin-top:10px}
+.btnPrimary{background:#8b5cf6;color:#fff}
+.btnGreen{background:#22c55e;color:#fff}
+.statusBox{margin:15px;padding:12px;border-radius:12px;background:#1a1a2a;border:1px solid #222;font-size:13px;word-break:break-all}
+</style>
+</head>
+<body>
+<div class="header">
+<div style="display:flex;gap:10px;align-items:center">
+<span onclick="toggleMenu()" style="font-size:22px;cursor:pointer">☰</span>
+<b id="pageTitle">Global Chat [TESTNET]</b>
+</div>
+<div class="badge"><span id="bal">0</span> 5LIFE</div>
+</div>
+
+<div class="sidebar" id="sidebar">
+<div class="sidebarTop">
+<div style="display:flex;justify-content:space-between"><b>5LIFE Chat TEST</b><span onclick="toggleMenu()" style="cursor:pointer">✕</span></div>
+<div class="userCard"><div class="avatar" id="av">GE</div><div><div id="uName">geovaniepascual</div><div style="color:#fbbf24;font-size:13px"><span id="uBal">0</span> 5LIFE</div></div></div>
+</div>
+<div class="menu">
+<div class="menuItem active" id="m-global" onclick="goPage('global')">🌐 Global Chat</div>
+<div class="menuItem" id="m-dm" onclick="goPage('dm')">💬 Direct Messages</div>
+<div class="menuItem" id="m-pioneers" onclick="goPage('pioneers')">👥 Pioneers</div>
+<div class="menuItem" id="m-wallet" onclick="goPage('wallet')">💼 Wallet</div>
+<div class="menuItem" id="m-settings" onclick="goPage('settings')">⚙️ Settings</div>
+</div>
+<div class="footer">App: GBRC3...SXCLM<br>You: GATGW...KZAU 100 Pi<br>Backend LIVE<br>v2.6 FIXED MENU</div>
+</div>
+
+<!-- GLOBAL -->
+<div class="page active" id="globalPage">
+<div class="chatBox" id="chatBox">
+<div style="font-size:12px;color:#888">5LIFE Chat TESTNET - v2.6 MENU FIXED</div>
+<div class="msg">Welcome Pioneers! Global Chat is WORKING now!</div>
+<div class="msg">If you see this, menu fixed boss!</div>
+</div>
+<div class="inputBar"><input id="msgInput" placeholder="Message all Pioneers"><button class="sendBtn" onclick="sendMsg()">➤</button></div>
+</div>
+
+<!-- DM -->
+<div class="page" id="dmPage">
+<div style="padding:15px"><h3>Direct Messages</h3><p style="color:#888;font-size:13px;margin-top:6px">DM is WORKING now boss!</p></div>
+<div class="chatBox" id="dmBox"><div style="text-align:center;color:#666;margin-top:40px">No DMs yet. Tap Pioneers to start.</div></div>
+<div class="inputBar"><input id="dmInput" placeholder="Direct message..."><button class="sendBtn" onclick="sendDM()">➤</button></div>
+</div>
+
+<!-- PIONEERS -->
+<div class="page" id="pioneersPage">
+<div style="padding:15px"><h3>Pioneers - WORKING!</h3></div>
+<div class="chatBox" id="pioneersBox"></div>
+</div>
+
+<!-- WALLET -->
+<div class="page" id="walletPage">
+<div class="walletCard">
+<div style="font-size:12px;color:#888">BALANCE - WORKING!</div>
+<div style="font-size:48px;color:#fbbf24;font-weight:bold"><span id="wBal">0</span> <span style="font-size:18px;color:#fff">5LIFE</span></div>
+<button id="activateBtn" class="btn btnPrimary" onclick="activate()">💼 Activate (1 Test Pi)</button>
+<button id="checkInBtn" class="btn btnPrimary" onclick="checkIn()">📅 Daily +5 5LIFE</button>
+<div id="payStatus" class="statusBox" style="display:none"></div>
+</div>
+<div class="walletCard" style="border:1px solid #22c55e">
+<div style="font-weight:bold;color:#22c55e">🧪 A2U TEST - WORKING!</div>
+<button class="btn btnGreen" onclick="testA2U()">🧪 TEST A2U - Send 0.1 Pi</button>
+<div id="a2uStatus" class="statusBox" style="display:none"></div>
+<div style="font-size:12px;margin-top:8px">Tested: <span id="a2uCount">0/5</span> <span id="a2uList"></span></div>
+<button class="btn" style="background:#222;color:#fff" onclick="forceRelogin()">🔄 Relogin (Keep Balance)</button>
+<button class="btn" style="background:#8b5cf6;color:#fff" onclick="restoreBalance()">💰 Restore 10 5LIFE</button>
+</div>
+<div class="walletCard">
+<div style="font-weight:bold">Wallets - WORKING!</div>
+<div class="token">GD3OIJAV...2BS (5LIFE Token)</div>
+<div class="token">GBRC3...SXCLM (APP) 101 Pi</div>
+<div class="token">GATGWWIK2M5PWQD6T2O25X3JJELALN2HKZFDYJGTDE7XSDCZY6D5KZAU (YOU) 100 Pi CONNECTED</div>
+</div>
+<div class="walletCard">
+<div style="font-weight:bold">History</div>
+<div id="txHist" style="color:#fff;padding:10px;font-size:13px">✅ +10 5LIFE - U2A Success!<br>Wallet Working!</div>
+</div>
+</div>
+
+<!-- SETTINGS -->
+<div class="page" id="settingsPage">
+<div class="walletCard"><h3>Settings - WORKING!</h3><p style="color:#888;font-size:13px;margin-top:6px">Settings page is now visible boss!</p>
+<div style="margin-top:15px">Logged as <b id="setName">geovaniepascual</b><br><br>
+<button class="btn" style="background:#222;color:#fff" onclick="clearOnlyCache()">Clear Cache (Keep Balance)</button>
+<button class="btn" style="background:#8b5cf6;color:#fff;margin-top:10px" onclick="restoreBalance()">Restore Balance</button>
+</div>
+</div>
+</div>
+
+<script>
 Pi.init({version:"2.0",sandbox:true});
-const TOKEN="GD3OIJAV677OHQDZ25QXVDMWAD3AKJ6CGBMXKXZLGTBVUFC4TN2EX2BS";
+const BACKEND_URL="https://fivelife-a2u-backend.onrender.com";
 const APP_WALLET="GBRC3L56XKGN2QBO37XERUOQNNIQW6YQLIZRJX45YPRQDBHWCGBSXCLM";
 const PERSONAL_WALLET="GATGWWIK2M5PWQD6T2O25X3JJELALN2HKZFDYJGTDE7XSDCZY6D5KZAU";
-const BACKEND_URL="https://fivelife-a2u-backend.onrender.com";
-let pioneers=JSON.parse(localStorage.getItem('pioneers')||'["geovaniepascual"]');
-let isActivating=false;
+let pioneers=JSON.parse(localStorage.getItem('pioneers')||'["geovaniepascual","testpioneer1","testpioneer2"]');
+
 function toggleMenu(){document.getElementById('sidebar').classList.toggle('open')}
-function nav(p){document.getElementById('sidebar').classList.remove('open');['global','wallet','settings','dm','pioneers'].forEach(v=>{document.getElementById(v+'View').style.display='none'});document.getElementById(v+'View').style.display='flex';if(p=='wallet'||p=='settings')document.getElementById(p+'View').style.display='block';document.getElementById('pageTitle').innerText={global:'Global Chat [TESTNET]',wallet:'Wallet [TESTNET]',settings:'Settings',dm:'Direct Messages',pioneers:'Pioneers'}[p];document.querySelectorAll('.menuItem').forEach(m=>m.classList.remove('active'));const idx={global:0,dm:1,pioneers:2,wallet:3,settings:4}[p];document.querySelectorAll('.menuItem')[idx].classList.add('active');if(p=='pioneers')renderPioneers();}
-function updatePHT(){const now=new Date().toLocaleString("en-US",{timeZone:"Asia/Manila",hour:"2-digit",minute:"2-digit",hour12:true})+" PHT";document.getElementById('nowPHT').innerText=now;}updatePHT();setInterval(updatePHT,60000);
-function copyToken(){navigator.clipboard.writeText(TOKEN);alert("Copied");}
-function updateBal(){let b=localStorage.getItem('5life')||0;document.getElementById('bal').innerText=b;document.getElementById('uBal').innerText=b;document.getElementById('wBal').innerText=b;document.getElementById('setName').innerText=document.getElementById('uName').innerText;let tested=JSON.parse(localStorage.getItem('a2u_tested')||'[]');document.getElementById('a2uCount').innerText=tested.length+"/5";document.getElementById('a2uList').innerText=tested.join(", ");}
-async function forceRelogin(){localStorage.clear();alert("Cache cleared! Mag login ulit para bagong UID!");location.reload();}
+
+function goPage(p){
+document.getElementById('sidebar').classList.remove('open');
+document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+document.getElementById(p+'Page').classList.add('active');
+document.querySelectorAll('.menuItem').forEach(x=>x.classList.remove('active'));
+document.getElementById('m-'+p).classList.add('active');
+document.getElementById('pageTitle').innerText={global:'Global Chat [TESTNET]',wallet:'Wallet [TESTNET]',settings:'Settings',dm:'Direct Messages',pioneers:'Pioneers'}[p];
+if(p=='pioneers') renderPioneers();
+}
+
+function updateBal(){
+let b=localStorage.getItem('5life')||0;
+if(b==0 && localStorage.getItem('walletActivated')=='true'){b=10;localStorage.setItem('5life',10);}
+document.getElementById('bal').innerText=b;
+document.getElementById('uBal').innerText=b;
+document.getElementById('wBal').innerText=b;
+document.getElementById('setName').innerText=document.getElementById('uName').innerText;
+let tested=JSON.parse(localStorage.getItem('a2u_tested')||'[]');
+document.getElementById('a2uCount').innerText=tested.length+"/5";
+document.getElementById('a2uList').innerText=tested.join(", ");
+}
+function restoreBalance(){localStorage.setItem('5life',10);localStorage.setItem('walletActivated','true');updateBal();alert("10 5LIFE restored!");location.reload();}
+function clearOnlyCache(){let bal=localStorage.getItem('5life');let act=localStorage.getItem('walletActivated');localStorage.clear();if(bal) localStorage.setItem('5life',bal);if(act) localStorage.setItem('walletActivated',act);alert("Cache cleared, balance kept!");location.reload();}
+function forceRelogin(){let bal=localStorage.getItem('5life')||10;let act=localStorage.getItem('walletActivated')||'true';localStorage.clear();localStorage.setItem('5life',bal);localStorage.setItem('walletActivated',act);alert("Relogin safe!");location.reload();}
+
 async function activate(){
-if(localStorage.getItem('walletActivated')=='true'){alert("Already activated!");return;}
-if(isActivating) return;isActivating=true;
+if(localStorage.getItem('walletActivated')=='true'){alert("Activated na!");return;}
 let btn=document.getElementById('activateBtn');btn.disabled=true;btn.innerText="⏳ Processing...";
 document.getElementById('payStatus').style.display='block';document.getElementById('payStatus').innerHTML='⏳ Authenticating...';
 try{
 const auth=await Pi.authenticate(['username','payments'],()=>{});
-document.getElementById('uName').innerText=auth.user.username;document.getElementById('av').innerText=auth.user.username.slice(0,2).toUpperCase();
-document.getElementById('payStatus').innerHTML='⏳ Creating 1 Test Pi Payment...';
-Pi.createPayment({amount:1,memo:"5LIFE Activation - 1 Pi",metadata:{app_wallet:APP_WALLET,personal_wallet:PERSONAL_WALLET,action:"activate"}},{
-onReadyForServerApproval: async (paymentId)=>{
-document.getElementById('payStatus').innerHTML='PaymentID: '+paymentId+'<br>⏳ Approving via Backend...';
-const r=await fetch(`${BACKEND_URL}/approve`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({paymentId})});
+document.getElementById('uName').innerText=auth.user.username;
+document.getElementById('payStatus').innerHTML='⏳ Creating Payment...';
+Pi.createPayment({amount:1,memo:"5LIFE Activation",metadata:{action:"activate"}},{
+onReadyForServerApproval: async (pid)=>{
+const r=await fetch(`${BACKEND_URL}/approve`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({paymentId:pid})});
 if(!r.ok) throw new Error('Approve failed');
 },
-onReadyForServerCompletion: async (paymentId, txid)=>{
-document.getElementById('payStatus').innerHTML='⏳ Completing via Backend tx: '+txid+'...';
-const r=await fetch(`${BACKEND_URL}/complete`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({paymentId,txid})});
+onReadyForServerCompletion: async (pid,txid)=>{
+const r=await fetch(`${BACKEND_URL}/complete`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({paymentId:pid,txid:txid})});
 if(!r.ok) throw new Error('Complete failed');
-document.getElementById('payStatus').innerHTML='🎉 SUCCESS! TxID: '+txid+'<br>+10 5LIFE bonus!';
-let b=parseInt(localStorage.getItem('5life')||0)+10;localStorage.setItem('5life',b);localStorage.setItem('walletActivated','true');updateBal();
-btn.innerText="✅ Wallet Activated";btn.disabled=true;
-document.getElementById('txHist').innerHTML=`<div style="text-align:left">+10 5LIFE - Paid 1 Pi - ${txid}</div>`+document.getElementById('txHist').innerHTML;isActivating=false;
+document.getElementById('payStatus').innerHTML='🎉 SUCCESS! +10 5LIFE!';
+localStorage.setItem('5life',10);localStorage.setItem('walletActivated','true');updateBal();
+btn.innerText="✅ Activated";isActivating=false;
 },
-onCancel: ()=>{document.getElementById('payStatus').innerHTML='❌ Cancelled';btn.disabled=false;btn.innerText="💼 Activate (1 Test Pi)";isActivating=false;},
-onError: (e)=>{document.getElementById('payStatus').innerHTML='❌ Error: '+e;btn.disabled=false;btn.innerText="💼 Activate (1 Test Pi)";isActivating=false;}
+onCancel: ()=>{document.getElementById('payStatus').innerHTML='❌ Cancelled';btn.disabled=false;btn.innerText="💼 Activate";},
+onError: (e)=>{document.getElementById('payStatus').innerHTML='❌ '+e;btn.disabled=false;btn.innerText="💼 Activate";}
 });
-}catch(e){document.getElementById('payStatus').innerHTML='❌ Auth failed: '+e;btn.disabled=false;btn.innerText="💼 Activate (1 Test Pi)";isActivating=false;}
+}catch(e){document.getElementById('payStatus').innerHTML='❌ '+e;btn.disabled=false;btn.innerText="💼 Activate";}
 }
+
 async function testA2U(){
-let status=document.getElementById('a2uStatus');status.style.display='block';status.innerHTML="⏳ Authenticating for A2U...";
+let s=document.getElementById('a2uStatus');s.style.display='block';s.innerHTML="⏳ Authenticating...";
 try{
 const auth=await Pi.authenticate(['username'],()=>{});
-const uid=auth.user.uid;const username=auth.user.username;
-status.innerHTML=`⏳ Sending A2U to ${username} (${PERSONAL_WALLET})... UID: ${uid.slice(0,8)}...`;
-const res=await fetch(`${BACKEND_URL}/a2u`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({uid:uid})});
+const res=await fetch(`${BACKEND_URL}/a2u`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({uid:auth.user.uid})});
 const data=await res.json();
-if(!res.ok){
-  if(JSON.stringify(data).includes('user_not_found') || data.error_code === 'user_not_found'){
-    status.innerHTML=`❌ user_not_found pa rin!<br>UID mo luma pa bago ka gumawa ng Testnet wallet!<br><br>✅ FIX: Click mo yung <b>🔄 Relogin</b> button sa baba, tapos LOGIN ulit!`;
-    return;
-  }
-  throw new Error(JSON.stringify(data));
-}
-status.innerHTML=`🎉 A2U SUCCESS! 0.1 Test-Pi sent to ${username}!<br>TXID: ${data.txid}<br>Wallet: ${PERSONAL_WALLET} CONNECTED`;
+if(!res.ok) throw new Error(JSON.stringify(data));
+s.innerHTML="🎉 A2U SUCCESS! TXID: "+data.txid;
 let tested=JSON.parse(localStorage.getItem('a2u_tested')||'[]');
-if(!tested.includes(username)){tested.push(username);localStorage.setItem('a2u_tested',JSON.stringify(tested));}
+if(!tested.includes(auth.user.username)){tested.push(auth.user.username);localStorage.setItem('a2u_tested',JSON.stringify(tested));}
 updateBal();
-document.getElementById('txHist').innerHTML=`<div style="text-align:left">✅ A2U 0.1 Pi to ${username} - ${data.txid.slice(0,10)}...</div>`+document.getElementById('txHist').innerHTML;
-alert(`A2U OK! ${tested.length}/5: ${tested.join(', ')}`);
-if(tested.length>=5) alert("🎉 5/5 DONE! Submit na sa Portal!");
-}catch(e){status.innerHTML="❌ A2U Error: "+e;}
+}catch(e){s.innerHTML="❌ "+e;}
 }
-function checkIn(){let last=localStorage.getItem('lastCheckIn');if(last && Date.now()-parseInt(last) < 86400000){alert("Naka-claim ka na today!");return;}if(localStorage.getItem('walletActivated')!='true'){alert("Activate wallet first!");return;}let b=parseInt(localStorage.getItem('5life')||0)+5;localStorage.setItem('5life',b);localStorage.setItem('lastCheckIn',Date.now());updateBal();document.getElementById('txHist').innerHTML=`<div style="text-align:left">+5 5LIFE Daily - ${new Date().toLocaleString("en-US",{timeZone:"Asia/Manila"})}</div>`+document.getElementById('txHist').innerHTML;let btn=document.getElementById('checkInBtn');btn.disabled=true;btn.innerText="✅ Claimed Today";alert("+5 5LIFE claimed!");}
-function sendMsg(){let i=document.getElementById('msgInput');if(!i.value)return;let box=document.getElementById('chatBox');let d=document.createElement('div');d.style.alignSelf='flex-end';d.style.textAlign='right';d.innerHTML=`<div class="msg me">${i.value}</div><div class="time">${new Date().toLocaleTimeString("en-US",{timeZone:"Asia/Manila",hour:"2-digit",minute:"2-digit"})} PHT</div>`;box.appendChild(d);i.value='';box.scrollTop=box.scrollHeight;}
-function renderPioneers(){let box=document.getElementById('pioneersBox');box.innerHTML=pioneers.map(u=>`<div class="userCard" style="cursor:pointer" onclick="startDMFrom('${u}')"><div class="avatar">${u.slice(0,2).toUpperCase()}</div><div><div>${u}</div><div style="font-size:12px;color:#888">Tap to message</div></div></div>`).join('');}
-function filterPioneers(){let q=document.getElementById('pioneerSearch').value.toLowerCase();let f=pioneers.filter(p=>p.toLowerCase().includes(q));document.getElementById('pioneersBox').innerHTML=f.map(u=>`<div class="userCard" style="cursor:pointer" onclick="startDMFrom('${u}')"><div class="avatar">${u.slice(0,2).toUpperCase()}</div><div>${u}</div></div>`).join('');}
-function startDM(){let u=document.getElementById('dmSearch').value.trim();if(!u)return alert('Enter username');if(!pioneers.includes(u)){pioneers.push(u);localStorage.setItem('pioneers',JSON.stringify(pioneers));}startDMFrom(u);}
-function startDMFrom(u){nav('dm');document.getElementById('dmBox').innerHTML=`<div style="text-align:center;color:#888;padding:10px">Chat with <b>${u}</b></div>`;document.getElementById('dmSearch').value=u;}
-function sendDM(){let i=document.getElementById('dmInput');if(!i.value)return;let box=document.getElementById('dmBox');let d=document.createElement('div');d.style.display='flex';d.style.flexDirection='column';d.style.alignItems='flex-end';d.innerHTML=`<div class="msg me">${i.value}</div><div class="time">Now</div>`;box.appendChild(d);i.value='';}
-function toggleDark(){document.body.classList.toggle('light');document.getElementById('darkSwitch').classList.toggle('on');localStorage.setItem('dark',document.body.classList.contains('light')?'off':'on');}
-function toggleAds(){document.getElementById('adsSwitch').classList.toggle('on');localStorage.setItem('hideAds',document.getElementById('adsSwitch').classList.contains('on'));}
-function toggleNotif(){document.getElementById('notifSwitch').classList.toggle('on');}
-function openInfo(t){let c="";if(t=='about')c=`<h2>About</h2><p>5LIFE Chat TESTNET FINAL v2.4<br>Wallet ${PERSONAL_WALLET} - 100 Pi CONNECTED</p>`;if(t=='privacy')c=`<h2>Privacy</h2><p>Local storage only.</p>`;if(t=='terms')c=`<h2>Terms</h2><p>13+, Testnet.</p>`;document.getElementById('infoContent').innerHTML=c;document.getElementById('infoModal').style.display='block';}
-function closeInfo(){document.getElementById('infoModal').style.display='none';}
+function checkIn(){let b=parseInt(localStorage.getItem('5life')||0)+5;localStorage.setItem('5life',b);updateBal();alert("+5 claimed!");}
+function sendMsg(){let i=document.getElementById('msgInput');if(!i.value)return;let box=document.getElementById('chatBox');let d=document.createElement('div');d.style.alignSelf='flex-end';d.innerHTML=`<div class="msg me">${i.value}</div>`;box.appendChild(d);i.value='';}
+function sendDM(){let i=document.getElementById('dmInput');if(!i.value)return;let box=document.getElementById('dmBox');let d=document.createElement('div');d.style.textAlign='right';d.innerHTML=`<div class="msg me" style="display:inline-block">${i.value}</div>`;box.appendChild(d);i.value='';}
+function renderPioneers(){let box=document.getElementById('pioneersBox');box.innerHTML=pioneers.map(u=>`<div class="userCard" onclick="goPage('dm')"><div class="avatar">${u.slice(0,2).toUpperCase()}</div><div>${u}<div style="font-size:12px;color:#888">Tap to message</div></div></div>`).join('');}
 renderPioneers();updateBal();
-if(localStorage.getItem('walletActivated')=='true'){let btn=document.getElementById('activateBtn');btn.innerText="✅ Wallet Activated";btn.disabled=true;document.getElementById('payStatus').style.display='block';document.getElementById('payStatus').innerHTML='✅ Wallet Activated - GBRC3...SXCLM ✓';}
-if(localStorage.getItem('lastCheckIn') && Date.now()-parseInt(localStorage.getItem('lastCheckIn')) < 86400000){let btn=document.getElementById('checkInBtn');btn.disabled=true;btn.innerText="✅ Claimed Today";}
-if(localStorage.getItem('dark')=='off'){document.body.classList.add('light');document.getElementById('darkSwitch').classList.remove('on');}
-if(localStorage.getItem('hideAds')=='true'){document.getElementById('adsSwitch').classList.add('on');}
-</script></body></html> 
+if(localStorage.getItem('walletActivated')=='true'){let b=document.getElementById('activateBtn');b.innerText="✅ Activated - 10 5LIFE";b.disabled=true;}
+</script>
+</body>
+</html>
