@@ -1,6 +1,5 @@
 const express = require('express');
 const cors = require('cors');
-const fetch = require('node-fetch');
 const app = express();
 app.use(cors());
 app.use(express.json());
@@ -8,56 +7,42 @@ app.use(express.json());
 const PI_KEY = process.env.PI_API_KEY;
 const PI_BASE = "https://api.testnet.minepi.com";
 
-app.get('/', (req,res)=>{
-  res.send("5LIFE A2U Backend FIXED v4 - A2U TESTNET ONLY - LIVE");
-});
+app.get('/', (req,res)=>res.send("5LIFE v5 LIVE"));
 
 app.post('/approve', async (req,res)=>{
-  try{
-    const {paymentId}=req.body;
-    console.log("APPROVE:",paymentId);
-    const r=await fetch(`${PI_BASE}/v2/payments/${paymentId}/approve`,{
-      method:'POST',
-      headers:{'Authorization':`Key ${PI_KEY}`}
-    });
-    const data=await r.json();
-    console.log("Approve response:",JSON.stringify(data));
-    res.status(r.status).json(data);
-  }catch(e){ console.log(e); res.status(500).json({error:e.message}); }
+  const {paymentId}=req.body;
+  console.log("APPROVE",paymentId);
+  const r=await fetch(`${PI_BASE}/v2/payments/${paymentId}/approve`,{
+    method:'POST',
+    headers:{'Authorization':`Key ${PI_KEY}`}
+  });
+  const d=await r.json();
+  console.log(d);
+  res.status(r.status).json(d);
 });
 
 app.post('/complete', async (req,res)=>{
-  try{
-    const {paymentId,txid}=req.body;
-    console.log("COMPLETE:",paymentId,txid);
-    const r=await fetch(`${PI_BASE}/v2/payments/${paymentId}/complete`,{
-      method:'POST',
-      headers:{'Authorization':`Key ${PI_KEY}`,'Content-Type':'application/json'},
-      body:JSON.stringify({txid:txid})
-    });
-    const data=await r.json();
-    console.log("Complete response:",JSON.stringify(data));
-    res.status(r.status).json(data);
-  }catch(e){ console.log(e); res.status(500).json({error:e.message}); }
+  const {paymentId,txid}=req.body;
+  const r=await fetch(`${PI_BASE}/v2/payments/${paymentId}/complete`,{
+    method:'POST',
+    headers:{'Authorization':`Key ${PI_KEY}`,'Content-Type':'application/json'},
+    body:JSON.stringify({txid})
+  });
+  const d=await r.json();
+  res.status(r.status).json(d);
 });
 
 app.post('/a2u', async (req,res)=>{
-  try{
-    const {uid}=req.body;
-    console.log("A2U UID:",uid);
-    const r=await fetch(`${PI_BASE}/v2/payments`,{
-      method:'POST',
-      headers:{'Authorization':`Key ${PI_KEY}`,'Content-Type':'application/json'},
-      body:JSON.stringify({amount:0.1,memo:"5LIFE A2U Test",metadata:{purpose:"a2u"},uid:uid})
-    });
-    const data=await r.json();
-    console.log("Pi A2U response:",JSON.stringify(data));
-    res.status(r.status).json(data);
-  }catch(e){
-    console.log("A2U error:",e);
-    res.status(500).json({error:e.message});
-  }
+  const {uid}=req.body;
+  console.log("A2U",uid);
+  const r=await fetch(`${PI_BASE}/v2/payments`,{
+    method:'POST',
+    headers:{'Authorization':`Key ${PI_KEY}`,'Content-Type':'application/json'},
+    body:JSON.stringify({amount:0.1,memo:"5LIFE",metadata:{a:"a2u"},uid})
+  });
+  const d=await r.json();
+  console.log(d);
+  res.status(r.status).json(d);
 });
 
-const PORT=process.env.PORT||3000;
-app.listen(PORT,()=>console.log("Backend LIVE "+PORT));
+app.listen(process.env.PORT||3000,()=>console.log("LIVE"));
