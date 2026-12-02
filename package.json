@@ -1,14 +1,13 @@
 {
-  "name": "5life-a2u-backend",
-  "version": "1.0.0",
+  "name": "fivelife-a2u-backend",
+  "version": "4.0.0",
   "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
   "dependencies": {
     "express": "^4.18.2",
     "cors": "^2.8.5",
-    "@stellar/stellar-sdk": "^11.2.2",
-    "axios": "^1.6.0"
-  },
-  "scripts": {
-    "start": "node server.js"
+    "node-fetch": "^2.6.7"
   }
 }
