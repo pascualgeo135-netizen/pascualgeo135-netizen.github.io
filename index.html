@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>5LIFE Netizen Chat [TESTNET] v2.5</title>
+<title>5LIFE Netizen Chat [TESTNET] v2.6 FINAL</title>
 <script src="https://sdk.minepi.com/pi-sdk.js"></script>
 <style>
 body{margin:0;font-family:system-ui;background:#0f0f1a;color:#fff}
@@ -19,7 +19,7 @@ header{background:#1a1a2e;padding:12px;display:flex;justify-content:space-betwee
 </head>
 <body>
 <header>
-<span onclick="menu()">☰ Wallet [TESTNET]</span>
+<span onclick="menu()">☰ Wallet [TESTNET] v2.6</span>
 <span id="topBal">0 5LIFE</span>
 </header>
 
@@ -28,12 +28,12 @@ header{background:#1a1a2e;padding:12px;display:flex;justify-content:space-betwee
 <div class="big"><span id="bal">0</span> <span style="font-size:18px">5LIFE</span></div>
 <button class="btn btn-purple" onclick="daily()">📅 Daily check-in: +5 5LIFE</button>
 <div id="authStatus" style="margin-top:10px;color:#aaa">⏳ Authenticating...</div>
-<div style="margin-top:6px;font-size:11px;color:#666" id="backendShow"></div>
+<div style="margin-top:6px;font-size:11px;color:#22c55e" id="backendShow"></div>
 </div>
 
 <div class="a2u-box">
 <div style="color:#22c55e;font-weight:bold;font-size:16px">🧪 A2U TEST FOR MAINNET - 5 Wallets Required</div>
-<div class="badge" style="margin:4px 0">Vercel - No Sleep - Fixed A2U!</div>
+<div class="badge" style="margin:4px 0">Vercel - LIVE v2.6 - No Sleep!</div>
 <button class="btn btn-green" onclick="testA2U()">🧪 TEST A2U - Send 0.1 Test-Pi to Me (Vercel)</button>
 <div style="margin-top:8px">Tested: <span id="a2uCount">0/5</span></div>
 <div id="a2uList" style="font-size:11px;color:#aaa;margin-top:6px"></div>
@@ -47,10 +47,10 @@ header{background:#1a1a2e;padding:12px;display:flex;justify-content:space-betwee
 </div>
 
 <script>
-// === FIXED BACKEND - SAME DOMAIN! ===
+// === FIXED BACKEND v2.6 - SAME DOMAIN! NO fivelife! ===
 const BACKEND = window.location.origin + "/api";
-document.getElementById('backendShow').innerText = "Backend: VERCEL LIVE - " + BACKEND + "/*";
-console.log("BACKEND LIVE:", BACKEND);
+document.getElementById('backendShow').innerHTML = "Backend: "+window.location.origin+" - LIVE v2.6 ✅";
+console.log("BACKEND LIVE V2.6:", BACKEND);
 
 let PiUser = null;
 let a2uTested = parseInt(localStorage.getItem('a2uCount')||'0');
@@ -58,69 +58,75 @@ let a2uTested = parseInt(localStorage.getItem('a2uCount')||'0');
 Pi.init({ version: "2.0", sandbox: true });
 
 async function initPi(){
-  try{
-    const scopes = ['username','payments'];
-    const auth = await Pi.authenticate(scopes, onIncomplete);
-    PiUser = auth.user;
-    document.getElementById('authStatus').innerText = "✅ Authenticated: " + PiUser.username;
-    document.getElementById('myWallet').innerText = PiUser.uid + " ✅";
-    updateA2U();
-  }catch(e){
-    document.getElementById('authStatus').innerText = "❌ Auth failed: " + e.message + " - Click Activate to retry";
-  }
+ try{
+  const scopes = ['username','payments'];
+  const auth = await Pi.authenticate(scopes, onIncomplete);
+  PiUser = auth.user;
+  document.getElementById('authStatus').innerText = "✅ Authenticated: " + PiUser.username;
+  document.getElementById('myWallet').innerText = PiUser.uid + " ✅";
+  updateA2U();
+ }catch(e){
+  document.getElementById('authStatus').innerText = "❌ Auth failed: " + e.message + " - Click Activate to retry";
+ }
 }
 
 function onIncomplete(payment){ console.log("Incomplete", payment); }
 
 async function activate(){
-  if(!PiUser){ await initPi(); if(!PiUser) return alert("Login first"); }
-  try{
-    document.getElementById('authStatus').innerText = "⏳ Creating payment...";
-    const payment = await Pi.createPayment({
-      amount: 1,
-      memo: "5LIFE Wallet Activation - 1 Test Pi",
-      metadata: {type:"activation"}
-    },{
-      onReadyForServerApproval: async (pid)=>{
-        document.getElementById('authStatus').innerText = "⏳ Approving...";
-        let r = await fetch(BACKEND+"/approve",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({paymentId:pid})});
-        let j = await r.json(); console.log("approve",j);
-      },
-      onReadyForServerCompletion: async (pid, txid)=>{
-        document.getElementById('authStatus').innerText = "⏳ Completing...";
-        let r = await fetch(BACKEND+"/complete",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({paymentId:pid,txid:txid})});
-        let j = await r.json(); console.log("complete",j);
-        document.getElementById('authStatus').innerText = "✅ Activated! +101 5LIFE";
-        document.getElementById('bal').innerText = "101";
-        document.getElementById('topBal').innerText = "101 5LIFE";
-      },
-      onCancel: (pid)=>{ document.getElementById('authStatus').innerText = "❌ Cancelled"; },
-      onError: (e,p)=>{ document.getElementById('authStatus').innerText = "❌ Error: "+e.message; }
-    });
-  }catch(e){ document.getElementById('authStatus').innerText = "❌ "+e.message; }
+ if(!PiUser){ await initPi(); if(!PiUser) return alert("Login first"); }
+ try{
+  document.getElementById('authStatus').innerText = "⏳ Creating payment...";
+  const payment = await Pi.createPayment({
+   amount: 1,
+   memo: "5LIFE Wallet Activation - 1 Test Pi",
+   metadata: {type:"activation"}
+  },{
+   onReadyForServerApproval: async (pid)=>{
+    document.getElementById('authStatus').innerText = "⏳ Approving...";
+    let r = await fetch(BACKEND+"/approve",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({paymentId:pid})});
+    let j = await r.json();
+    console.log("approve",j);
+   },
+   onReadyForServerCompletion: async (pid, txid)=>{
+    document.getElementById('authStatus').innerText = "⏳ Completing...";
+    let r = await fetch(BACKEND+"/complete",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({paymentId:pid,txid:txid})});
+    let j = await r.json();
+    console.log("complete",j);
+    document.getElementById('authStatus').innerText = "✅ Activated! +101 5LIFE";
+    document.getElementById('bal').innerText = "101";
+    document.getElementById('topBal').innerText = "101 5LIFE";
+   },
+   onCancel: (pid)=>{ document.getElementById('authStatus').innerText = "❌ Cancelled"; },
+   onError: (e,p)=>{ document.getElementById('authStatus').innerText = "❌ Error: "+e.message; }
+  });
+ }catch(e){ document.getElementById('authStatus').innerText = "❌ "+e.message; }
 }
 
 async function testA2U(){
-  if(!PiUser){ await initPi(); if(!PiUser) return alert("Login first"); }
-  try{
-    document.getElementById('a2uList').innerText = "⏳ Creating A2U payment 0.1 Test-Pi...";
-    let r = await fetch(BACKEND+"/a2u",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({uid: PiUser.uid})});
-    let j = await r.json(); console.log("A2U",j);
-    if(j.identifier || j.id){
-      a2uTested++;
-      localStorage.setItem('a2uCount', a2uTested);
-      updateA2U();
-      document.getElementById('a2uList').innerText = "✅ A2U Created: "+(j.identifier||j.id)+" - Approve in Pi Wallet!";
-      // Trigger Pi payment flow for A2U if needed
-      alert("A2U Payment Created! Check Pi Browser Wallet to approve 0.1 Test-Pi. Count: "+a2uTested+"/5");
-    }else{
-      document.getElementById('a2uList').innerText = "❌ A2U Error: "+JSON.stringify(j);
-    }
-  }catch(e){ document.getElementById('a2uList').innerText = "❌ "+e.message; }
+ if(!PiUser){ await initPi(); if(!PiUser) return alert("Login first"); }
+ try{
+  document.getElementById('a2uList').innerText = "⏳ Creating A2U payment 0.1 Test-Pi...";
+  let r = await fetch(BACKEND+"/a2u",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({uid: PiUser.uid})});
+  let j = await r.json();
+  console.log("A2U",j);
+  if(j.identifier || j.id){
+   a2uTested++;
+   localStorage.setItem('a2uCount', a2uTested);
+   updateA2U();
+   document.getElementById('a2uList').innerText = "✅ A2U Created: "+(j.identifier||j.id)+" - Approve in Pi Wallet!";
+   alert("A2U Payment Created! Check Pi Browser Wallet to approve 0.1 Test-Pi. Count: "+a2uTested+"/5");
+  }else{
+   document.getElementById('a2uList').innerText = "❌ A2U Error: "+JSON.stringify(j);
+  }
+ }catch(e){ document.getElementById('a2uList').innerText = "❌ "+e.message; }
 }
 
 function updateA2U(){ document.getElementById('a2uCount').innerText = a2uTested+"/5"; }
-function daily(){ document.getElementById('bal').innerText = "5"; document.getElementById('topBal').innerText = "5 5LIFE"; alert("+5 5LIFE Daily!"); }
+function daily(){
+ document.getElementById('bal').innerText = "5";
+ document.getElementById('topBal').innerText = "5 5LIFE";
+ alert("+5 5LIFE Daily!");
+}
 function menu(){ initPi(); }
 
 updateA2U();
