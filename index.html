@@ -8,8 +8,7 @@
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
     body { background: #0e0e18; color: #fff; overflow: hidden; transition: background 0.2s, color 0.2s; }
-    
-    /* Light Mode Overrides */
+
     body.light { background: #f5f5f7; color: #111; }
     body.light .header, body.light .sidebar, body.light .inputBar { background: #ffffff; border-color: #e5e7eb; }
     body.light .userCard, body.light .msg, body.light .inputBar input, body.light .searchBox, body.light .badge { background: #f3f4f6; color: #111; }
@@ -22,24 +21,24 @@
     .header { height: 56px; background: #1a1a2e; display: flex; align-items: center; justify-content: space-between; padding: 0 15px; border-bottom: 1px solid #222; }
     .badge { background: #1f1f35; padding: 6px 12px; border-radius: 20px; font-size: 13px; }
     .badge span { color: #fbbf24; font-weight: bold; }
-    
+
     .sidebar { position: fixed; top: 0; left: 0; width: 280px; height: 100%; background: #13131f; z-index: 100; transform: translateX(-100%); transition: .3s; display: flex; flex-direction: column; border-right: 1px solid #222; }
     .sidebar.open { transform: translateX(0); }
     .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 90; display: none; }
     .overlay.open { display: block; }
-    
+
     .sidebarTop { padding: 15px; }
     .userCard { background: #1f1f35; border-radius: 16px; padding: 12px; display: flex; gap: 10px; align-items: center; margin-top: 10px; }
     .avatar { width: 44px; height: 44px; background: #8b5cf6; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0; }
-    
+
     .menu { margin-top: 15px; padding: 0 15px; flex: 1; overflow: auto; display: flex; flex-direction: column; gap: 4px; }
     .menuItem { padding: 12px; border-radius: 12px; display: flex; gap: 12px; align-items: center; cursor: pointer; color: #aaa; transition: 0.2s; }
     .menuItem:hover { background: rgba(139, 92, 246, 0.15); }
     .menuItem.active { background: #8b5cf6; color: #fff; }
-    
+
     .footer { padding: 15px; text-align: center; font-size: 11px; color: #666; border-top: 1px solid #1f1f35; margin-top: auto; }
     .footer a { color: #8b5cf6; margin: 0 8px; text-decoration: none; }
-    
+
     .content { height: calc(100vh - 56px); display: flex; flex-direction: column; }
     .chatBox { flex: 1; overflow: auto; padding: 15px; display: flex; flex-direction: column; gap: 12px; }
     .msg { max-width: 80%; padding: 10px 14px; border-radius: 16px; background: #1f1f35; font-size: 14px; line-height: 1.4; word-wrap: break-word; }
@@ -47,29 +46,29 @@
     .msgSender { font-size: 11px; font-weight: bold; color: #a78bfa; margin-bottom: 3px; }
     .msg.me .msgSender { color: #e9d5ff; }
     .time { font-size: 10px; opacity: 0.7; margin-top: 4px; text-align: right; }
-    
+
     .inputBar { padding: 12px; display: flex; gap: 8px; background: #13131f; border-top: 1px solid #222; }
     .inputBar input { flex: 1; background: #1f1f35; border: none; padding: 12px 16px; border-radius: 24px; color: #fff; outline: none; font-size: 14px; }
     .sendBtn { width: 44px; height: 44px; background: #8b5cf6; color: #fff; border: none; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
     .sendBtn:active { transform: scale(0.95); }
-    
+
     .walletCard { background: #1a1a2a; margin: 15px; padding: 16px; border-radius: 16px; border: 1px solid #222; }
     .token { font-size: 11px; color: #a78bfa; background: rgba(0,0,0,0.4); padding: 10px; border-radius: 8px; word-break: break-all; margin-top: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .btn { width: 100%; padding: 12px; border: none; border-radius: 12px; font-weight: bold; cursor: pointer; margin-top: 10px; font-size: 14px; transition: 0.2s; }
     .btn:disabled { opacity: .5; cursor: not-allowed; }
     .btnPrimary { background: #8b5cf6; color: #fff; }
     .btnGreen { background: #22c55e; color: #fff; }
-    
+
     .settingRow { display: flex; justify-content: space-between; align-items: center; padding: 16px; border-bottom: 1px solid #1f1f35; }
     .switch { width: 44px; height: 26px; background: #333; border-radius: 20px; position: relative; cursor: pointer; transition: 0.2s; }
     .switch.on { background: #8b5cf6; }
     .switch::after { content: ''; position: absolute; width: 20px; height: 20px; background: #fff; border-radius: 50%; top: 3px; left: 3px; transition: .2s; }
     .switch.on::after { left: 21px; }
-    
+
     .searchBox { margin: 15px; background: #1f1f35; border-radius: 12px; padding: 10px 14px; display: flex; gap: 8px; align-items: center; }
     .searchBox input { flex: 1; background: transparent; border: none; color: #fff; outline: none; font-size: 14px; }
     .statusBox { margin-top: 12px; padding: 12px; border-radius: 12px; background: rgba(0,0,0,0.3); border: 1px solid #333; font-size: 12px; word-break: break-all; line-height: 1.4; }
-    
+
     .pioneerCard { display: flex; justify-content: space-between; align-items: center; padding: 12px 15px; border-bottom: 1px solid #1f1f35; }
     .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 200; display: none; align-items: center; justify-content: center; padding: 20px; }
     .modalBox { background: #1a1a2e; border: 1px solid #333; border-radius: 16px; padding: 20px; max-width: 400px; width: 100%; color: #fff; }
@@ -77,7 +76,6 @@
 </head>
 <body>
 
-  <!-- OVERLAY & SIDEBAR -->
   <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
   <div class="sidebar" id="sidebar">
     <div class="sidebarTop">
@@ -113,7 +111,6 @@
     </div>
   </div>
 
-  <!-- HEADER -->
   <div class="header">
     <div style="display:flex;gap:12px;align-items:center">
       <span onclick="toggleMenu()" style="font-size:22px;cursor:pointer">☰</span>
@@ -122,7 +119,6 @@
     <div class="badge"><span id="bal">0</span> 5LIFE</div>
   </div>
 
-  <!-- 1. GLOBAL CHAT VIEW -->
   <div class="content" id="globalView">
     <div class="chatBox" id="chatBox">
       <div style="font-size:12px;color:#888;text-align:center">5LIFE Chat • <span id="nowPHT"></span> PHT • TESTNET</div>
@@ -138,7 +134,6 @@
     </div>
   </div>
 
-  <!-- 2. DIRECT MESSAGES VIEW -->
   <div class="content" id="dmView" style="display:none">
     <div style="padding:10px 15px;background:#1a1a2e;border-bottom:1px solid #222;font-size:13px;display:flex;justify-content:space-between;align-items:center">
       <span>Chatting with: <b id="dmTarget" style="color:#a78bfa">5LIFE Support</b></span>
@@ -157,7 +152,6 @@
     </div>
   </div>
 
-  <!-- 3. PIONEERS VIEW -->
   <div class="content" id="pioneersView" style="display:none;overflow:auto">
     <div class="searchBox">
       <span>🔍</span>
@@ -166,7 +160,6 @@
     <div id="pioneersList"></div>
   </div>
 
-  <!-- 4. WALLET VIEW -->
   <div class="content" id="walletView" style="display:none;overflow:auto">
     <div class="walletCard">
       <div style="display:flex;justify-content:space-between;align-items:center">
@@ -206,7 +199,6 @@
     </div>
   </div>
 
-  <!-- 5. SETTINGS VIEW -->
   <div class="content" id="settingsView" style="display:none;overflow:auto">
     <div class="settingRow">
       <div>
@@ -238,7 +230,6 @@
     </div>
   </div>
 
-  <!-- INFO MODAL -->
   <div class="modal" id="infoModal" onclick="if(event.target===this) this.style.display='none'">
     <div class="modalBox">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
@@ -250,7 +241,6 @@
   </div>
 
   <script>
-    // Initialize Pi SDK safely
     if (window.Pi) {
       Pi.init({ version: "2.0", sandbox: true });
     }
@@ -265,7 +255,6 @@
     let isActivating = false;
     let activeDMUser = "5LIFE Support";
 
-    // Titles map
     const pageTitles = {
       global: "Global Chat [TESTNET]",
       dm: "Direct Messages",
@@ -274,7 +263,6 @@
       settings: "Settings"
     };
 
-    // Update UI State on Load
     function syncUI() {
       const bal = parseInt(localStorage.getItem('5life') || '0');
       document.getElementById('bal').innerText = bal;
@@ -307,7 +295,6 @@
       document.getElementById('a2uList').innerText = tested.length ? `(${tested.join(', ')})` : '';
     }
 
-    // Live PHT Time
     function updateClock() {
       const now = new Date().toLocaleTimeString('en-PH', { timeZone: 'Asia/Manila', hour: '2-digit', minute: '2-digit' });
       const el = document.getElementById('nowPHT');
@@ -316,7 +303,6 @@
     setInterval(updateClock, 1000);
     updateClock();
 
-    // Navigation
     function toggleMenu() {
       document.getElementById('sidebar').classList.toggle('open');
       document.getElementById('overlay').classList.toggle('open');
@@ -334,14 +320,13 @@
 
       const targetView = document.getElementById(page + 'View');
       targetView.style.display = (page === 'wallet' || page === 'settings' || page === 'pioneers') ? 'block' : 'flex';
-      
+
       const activeNav = document.getElementById('nav-' + page);
       if (activeNav) activeNav.classList.add('active');
 
       document.getElementById('pageTitle').innerText = pageTitles[page] || "5LIFE Chat";
     }
 
-    // Global Chat Messaging
     function sendMsg() {
       const input = document.getElementById('msgInput');
       const text = input.value.trim();
@@ -351,7 +336,6 @@
       input.value = '';
     }
 
-    // Direct Message
     function sendDM() {
       const input = document.getElementById('dmInput');
       const text = input.value.trim();
@@ -360,7 +344,6 @@
       appendMessage('dmBox', currentUser, text, true);
       input.value = '';
 
-      // Simulated reply for testing
       setTimeout(() => {
         appendMessage('dmBox', activeDMUser, `Received your message: "${text}" 👍`, false);
       }, 800);
@@ -384,7 +367,6 @@
       return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
     }
 
-    // Pioneers List
     function renderPioneers() {
       const list = document.getElementById('pioneersList');
       const query = (document.getElementById('searchPioneer')?.value || '').toLowerCase();
@@ -418,7 +400,6 @@
       nav('dm');
     }
 
-    // Daily Check-In
     function checkIn() {
       const today = new Date().toDateString();
       if (localStorage.getItem('lastCheckIn') === today) {
@@ -432,12 +413,10 @@
       alert("🎉 +5 5LIFE claimed!");
     }
 
-    // Copy Helper
     function copyText(text, msg) {
       navigator.clipboard.writeText(text).then(() => alert(msg)).catch(() => prompt("Copy address:", text));
     }
 
-    // Pi Authentication
     async function connectPi() {
       if (!window.Pi) return alert("Buksan ito sa loob ng Pi Browser!");
       try {
@@ -464,7 +443,6 @@
       }).catch(console.error);
     }
 
-    // Wallet Activation (1 Test-Pi U2A)
     async function activate() {
       if (localStorage.getItem('walletActivated') === 'true') {
         alert("Already activated!");
@@ -546,7 +524,6 @@
       }
     }
 
-    // App-to-User (A2U) Test Payment
     async function testA2U() {
       if (!window.Pi) {
         alert("Please open this app inside Pi Browser to test A2U.");
@@ -585,7 +562,6 @@
       }
     }
 
-    // Settings & Theme
     function toggleTheme() {
       document.body.classList.toggle('light');
       const isLight = document.body.classList.contains('light');
@@ -604,7 +580,7 @@
       const modal = document.getElementById('infoModal');
       const title = document.getElementById('modalTitle');
       const body = document.getElementById('modalBody');
-      
+
       const content = {
         about: ["About 5LIFE Chat", "5LIFE Chat is a community messaging and Testnet utility app built for Pi Pioneers. Currently running on Pi Testnet via Vercel backend."],
         privacy: ["Privacy Policy", "We only request your Pi username and UID for authentication and Testnet A2U/U2A payment verification. We never ask for your wallet passphrase."],
@@ -616,7 +592,6 @@
       modal.style.display = 'flex';
     }
 
-    // Boot
     if (localStorage.getItem('theme') === 'light') {
       document.body.classList.add('light');
       document.getElementById('themeSwitch').classList.add('on');
