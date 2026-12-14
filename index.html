@@ -4,14 +4,17 @@
 <script src="https://sdk.minepi.com/pi-sdk.js"></script>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0e0e18;color:#fff;overflow:hidden;font-family:sans-serif}
-body.light{background:#f5f5f7;color:#111}.header{height:56px;background:#222;display:flex;align-items:center;justify-content:space-between;padding:0 15px;border-bottom:1px solid #222}
+body.light{background:#f5f5f7;color:#111}.header{height:56px;background:#222;display:flex;align-items:center;justify-content:space-between;padding:0 15px;border-bottom:1px solid #333;z-index:5;position:relative}
 .badge{background:#1f35ff;padding:6px 12px;border-radius:20px;font-size:13px}.badge span{color:#ffbf24;font-weight:bold}
-.sidebar{position:fixed;top:0;left:0;width:280px;height:100%;background:#13131f;z-index:2;transform:translateX(0);transition:.3s;display:flex;flex-direction:column}
-.sidebar.open{transform:translateX(0)}.sidebarTop{padding:15px}.userCard{background:#1f1f35;border-radius:10px;padding:10px;display:flex;align-items:center;justify-content:space-between}
+/* FIXED SIDEBAR - DITO YUNG AYOS */
+.sidebar{position:fixed;top:0;left:0;width:280px;height:100%;background:#13131f;z-index:10;transform:translateX(-100%);transition:.3s ease;display:flex;flex-direction:column;box-shadow:2px 0 10px #000}
+.sidebar.open{transform:translateX(0)}
+.overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:#0008;z-index:9;display:none}.overlay.show{display:block}
+.sidebarTop{padding:15px}.userCard{background:#1f1f35;border-radius:10px;padding:10px;display:flex;align-items:center;justify-content:space-between}
 .avatar{width:44px;height:44px;background:#8b5cf6;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold}
-.menu{margin-top:15px;padding:0 15px;overflow:auto}.menuItem{padding:12px;border-radius:10px;cursor:pointer;color:#aaa}
-.menuItem.active{background:#8b5cf6;color:#fff}.footer{padding:15px;text-align:center;font-size:11px;color:#666;border-top:1px solid #1f35ff;margin-top:auto}
-.content{height:calc(100vh - 56px);display:flex;flex-direction:column;gap:12px}.msg{max-width:80%;padding:10px 14px;border-radius:12px;background:#1f1f35;font-size:14px}
+.menu{margin-top:15px;padding:0 15px;overflow:auto;flex:1}.menuItem{padding:12px;border-radius:10px;cursor:pointer;color:#aaa;display:flex;gap:8px;align-items:center}
+.menuItem.active{background:#8b5cf6;color:#fff}.footer{padding:15px;text-align:center;font-size:11px;color:#666;border-top:1px solid #333}
+.content{height:calc(100vh - 56px);display:flex;flex-direction:column;gap:12px;position:relative;z-index:1}.msg{max-width:80%;padding:10px 14px;border-radius:12px;background:#1f1f35;font-size:14px}
 .msg.me{align-self:flex-end;background:#8b5cf6;color:#fff}.time{font-size:11px;color:#888;margin-top:4px}
 .inputBar{display:flex;gap:8px;background:#13131f;padding:10px 16px;border-top:1px solid #222}
 .inputBar input{flex:1;background:#1f1f35;border:none;padding:12px 16px;border-radius:10px;color:#fff;outline:none}
@@ -25,10 +28,12 @@ body.light{background:#f5f5f7;color:#111}.header{height:56px;background:#222;dis
 .switch.on{background:#8b5cf6}.switch:after{content:'';position:absolute;width:20px;height:20px;background:#fff;border-radius:50%;top:3px;left:2px;transition:.2s}
 .switch.on:after{left:22px}.searchBox{margin:15px;background:#1f1f35;border-radius:12px;padding:10px 14px;display:flex;gap:10px;align-items:center}
 .searchBox input{flex:1;background:transparent;border:none;color:#fff;outline:none}
+.closeBtn{position:absolute;top:15px;right:-45px;background:#1f1f35;border:none;color:#fff;width:36px;height:36px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center}
 </style></head><body>
-<div class="header"><div style="display:flex;gap:10px;align-items:center"><span onclick="toggleMenu()">☰</span><span id="pageTitle">Global Chat [TESTNET]</span><span id="backendInfo" style="font-size:9px;color:#4ade80"></span></div><div class="badge"><span id="bal">0</span> 5LIFE / <span id="uName">geovaniepascual</span></div></div>
+<div class="header"><div style="display:flex;gap:10px;align-items:center"><span onclick="toggleMenu()" style="cursor:pointer;font-size:20px">☰</span><span id="pageTitle">Global Chat [TESTNET]</span><span id="backendInfo" style="font-size:9px;color:#4ade80"></span></div><div class="badge"><span id="bal">0</span> 5LIFE / <span id="uName">geovaniepascual</span></div></div>
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
 <div style="display:flex;height:calc(100vh - 56px)">
-<div class="sidebar" id="sidebar"><div class="sidebarTop"><div class="userCard"><div style="display:flex;gap:10px;align-items:center"><div class="avatar" id="av">Ge</div><div><div id="UName2">geovaniepascual</div><div id="pht" style="font-size:11px;color:#888"></div></div></div><span style="cursor:pointer" onclick="nav('settings')">⚙</span></div></div>
+<div class="sidebar" id="sidebar"><button class="closeBtn" onclick="toggleMenu()">«</button><div class="sidebarTop"><div class="userCard"><div style="display:flex;gap:10px;align-items:center"><div class="avatar" id="av">Ge</div><div><div id="UName2">geovaniepascual</div><div id="pht" style="font-size:11px;color:#888"></div></div></div><span style="cursor:pointer" onclick="nav('settings')">⚙</span></div></div>
 <div class="menu"><div class="menuItem active" onclick="nav('global')">🌐 Global Chat</div><div class="menuItem" onclick="nav('dm')">💬 Direct Messages</div><div class="menuItem" onclick="nav('pioneers')">👥 Pioneers</div><div class="menuItem" onclick="nav('wallet')">💼 Wallet</div><div class="menuItem" onclick="nav('settings')">⚙ Settings</div></div>
 <div class="footer"><a href="#" onclick="openInfo('about')">About</a> / <a href="#" onclick="openInfo('privacy')">Privacy</a> / <a href="#" onclick="openInfo('terms')">Terms</a></div></div>
 <div class="content" style="flex:1">
@@ -36,36 +41,30 @@ body.light{background:#f5f5f7;color:#111}.header{height:56px;background:#222;dis
 <div id="dmView" style="display:none"><div class="searchBox"><input id="dmSearch" placeholder="Enter Pi username"><button class="btnPrimary" onclick="startDM()">Chat</button></div><div id="dmBox" style="padding:15px"></div><div class="inputBar"><input id="dmInput" placeholder="Direct message"><button class="sendBtn" onclick="sendDM()">➤</button></div></div>
 <div id="pioneersView" style="display:none"><div class="searchBox"><input id="pioneerSearch" placeholder="Search Pi username..." oninput="filterPioneers()"></div><div id="pioneerBox"></div></div>
 <div id="walletView" style="display:none;overflow:auto">
-<div class="walletCard">Wallet: GBC3...5KLXCQ TESTNET<br>Personal: GATOW...KZAU 100 Test-Pi<br>Not Affiliated with Pi<br><span id="nowPHT"></span><br>VERCEL FIXED - MODE: <span id="mode">LIVE V2.5</span><div class="token"><span id="token">G3D1JAV7GQ70X2ZQWVDMA3JAKJGCBGWKXZLGTBVCUF4TN2EX2BS - TOKEN</span><span style="cursor:pointer" onclick="copyToken()">📋</span></div><div>Balance: <span id="uBal">0</span></div><div id="txHist"></div></div>
+<div class="walletCard">Wallet: GBC3...5KLXCQ TESTNET<br>Personal: GATOW...KZAU 100 Test-Pi<br>Not Affiliated with Pi<br><span id="nowPHT"></span><br>VERCEL FIXED - MODE: <span id="mode">LIVE V2.5</span><div class="token"><span id="token">GQDIJAV7GQ70X2ZQWVDMA3JAKJGCBGWKXZLGTBVCUF4TN2EX2BS - TOKEN</span><span style="cursor:pointer" onclick="copyToken()">📋</span></div><div>Balance: <span id="uBal">0</span></div><div id="txHist"></div></div>
 <button id="activateBtn" class="btnPrimary" style="width:90%;margin:10px auto;display:block" onclick="activate()">🧱 Activate (1 Test Pi)</button><div id="payStatus" class="statusBox" style="display:none"></div>
 <div style="text-align:center"><button id="checkInBtn" class="btnPrimary" onclick="checkIn()">📅 Daily Check-in - 5 5LIFE</button><div id="paysStatus" class="statusBox"></div></div>
 <h4 style="text-align:center">Wallets Required for MAINNET - 5 Wallets</h4>
 <button id="a2uBtn" class="btnPrimary" style="background:#22c55e;width:90%;margin:10px auto;display:block" onclick="testA2U()">✅ TEST A2U - Send 0.1 Test-Pi to Me (Vercel)</button><div id="a2uStatus" class="statusBox" style="display:none"></div>
 <div style="text-align:center;font-size:12px">Tested: <span id="a2uCount">0/5</span> - <span id="a2uList" style="color:#22c55e"></span></div>
 <div id="wallets" class="token" style="margin:15px">2.5 (5LIFE Token) <span onclick="copyToken()">📋</span></div>
-<div class="token" style="margin:15px"><span id="token2">GBC35XKGZNQO037XERUQNIQWYSQILZR JX5YPROBBHWC6GSXCLM (APP)</span> 101 Test-Pi<br><span>GATOWIKZMSPWQGTOZ5X3JELALNZHKZFDYJGTEZ5XDGYOZSXZAU (YOU)</span><br><span style="color:#ffbf24">✓ 100 Test-Pi - CONNECTED</span></div>
+<div class="token" style="margin:15px"><span id="token2">GBC35XKGZNQO037XERUQNIQWYSQILZR JX5YPROBBHWC6GSXCLM (APP)</span> 101 Test-Pi<br><span>GATOWIKZMSPWQGTOZ5X3JJELALNZHKZFDYJGTEZ5XDGYOZSXZAU (YOU)</span><br><span style="color:#ffbf24">✓ 100 Test-Pi - CONNECTED</span></div>
 </div>
 <div id="settingsView" style="display:none;padding:15px"><div class="walletCard" style="margin-bottom:0"><b>Appearance</b><div class="settingRow">🌙 Dark Mode <div class="switch" id="darkSwitch" onclick="toggleDark()"></div></div><div class="settingRow">Hide Ads on App Opens <div class="switch" id="adsSwitch" onclick="toggleAds()"></div></div><div class="settingRow">🔔 Notifications <div class="switch" id="notifSwitch" onclick="toggleNotif()"></div></div></div><div id="walletCard2" class="walletCard" style="margin-top:15px"><span id="setName">geovaniepascual</span> - v2.5 VERCEL FIXED BACKEND <button class="btnPrimary" style="background:#222;color:#fff" onclick="localStorage.clear();location.reload()">Clear Cache</button></div></div>
 </div></div>
-<div id="infoModal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:#0e0e18cc;z-index:9"><div style="background:#222;padding:20px;border-radius:12px;margin:10% auto;width:90%;max-width:400px"><div id="infoContent"></div><button class="btnPrimary" onclick="closeInfo()">Close</button></div></div>
+<div id="infoModal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:#0e0e18cc;z-index:20"><div style="background:#222;padding:20px;border-radius:12px;margin:10% auto;width:90%;max-width:400px"><div id="infoContent"></div><button class="btnPrimary" onclick="closeInfo()">Close</button></div></div>
 <script>
 Pi.init({version:"2.0", sandbox:true});
+// FIXED - WALANG AUTO-DETECT
+const ACTIVE_BACKEND="https://pascualgeo135-netizen-testnet-ik9b.vercel.app";
 const TOKEN="GQDIJAV7GQ70X2ZQWVDMA3JAKJGCBGWKXZLGTBVCUF4TN2EX2BS";
 const APP_WALLET="GBC35XKGZNQO037XERUQNIQWYSQILZRJX5YPROBBHWC6GSXCLM";
 const PERSONAL_WALLET="GATOWIKZMSPWQGTOZ5X3JJELALNZHKZFDYJGTEZ5XDGYOZSXZAU";
-let ACTIVE_BACKEND="https://pascualgeo135-netizen-testnet-ik9b.vercel.app";
-(async()=>{
-try{
- const same=window.location.origin;
- const test=await fetch(same+"/api/approve",{method:"OPTIONS"}).catch(()=>null);
- if(test){ ACTIVE_BACKEND=same; }
-}catch(e){}
-document.getElementById('backendInfo').innerText="Backend: "+ACTIVE_BACKEND+" - LIVE v2.5";
-})();
+document.getElementById('backendInfo').innerText="Backend: VERCEL LIVE v2.5";
 let pioneers=JSON.parse(localStorage.getItem('pioneers')||'["geovaniepascual"]');
 let isActivating=false;
-function toggleMenu(){document.getElementById('sidebar').classList.toggle('open')}
-function nav(p){document.getElementById('sidebar').classList.remove('open');['global','wallet','settings','dm','pioneers'].forEach(v=>{document.getElementById(v+'View').style.display='none'});document.getElementById(p+'View').style.display='block';document.getElementById('pageTitle').innerText={"global":"Global Chat [TESTNET]","wallet":"Wallet [TESTNET]","settings":"Settings","dm":"Direct Messages","pioneers":"Pioneers"}[p];document.querySelectorAll('.menuItem').forEach(m=>m.classList.remove('active'));const idx={global:0,dm:1,pioneers:2,wallet:3,settings:4}[p];document.querySelectorAll('.menuItem')[idx].classList.add('active');if(p=='pioneers')renderPioneers();}
+function toggleMenu(){const sb=document.getElementById('sidebar');const ov=document.getElementById('overlay');sb.classList.toggle('open');ov.classList.toggle('show');}
+function nav(p){const sb=document.getElementById('sidebar');const ov=document.getElementById('overlay');sb.classList.remove('open');ov.classList.remove('show');['global','wallet','settings','dm','pioneers'].forEach(v=>{document.getElementById(v+'View').style.display='none'});document.getElementById(p+'View').style.display='block';document.getElementById('pageTitle').innerText={"global":"Global Chat [TESTNET]","wallet":"Wallet [TESTNET]","settings":"Settings","dm":"Direct Messages","pioneers":"Pioneers"}[p];document.querySelectorAll('.menuItem').forEach(m=>m.classList.remove('active'));const idx={global:0,dm:1,pioneers:2,wallet:3,settings:4}[p];document.querySelectorAll('.menuItem')[idx].classList.add('active');if(p=='pioneers')renderPioneers();}
 function updatePHT(){const now=new Date();const pht=now.toLocaleString("en-US",{timeZone:"Asia/Manila",hour:"2-digit",minute:"2-digit",hour12:true});document.getElementById('pht').innerText=now.toLocaleString("en-US",{timeZone:"Asia/Manila"});document.getElementById('nowPHT').innerText=pht;setTimeout(updatePHT,60000)}updatePHT();
 function copyToken(){navigator.clipboard.writeText(TOKEN);alert("Copied")}
 function updateBal(){let b=localStorage.getItem('5life')||0;document.getElementById('bal').innerText=b;document.getElementById('uBal').innerText=b;let tested=JSON.parse(localStorage.getItem('a2u_tested')||'[]');document.getElementById('a2uCount').innerText=tested.length+"/5";document.getElementById('a2uList').innerText=tested.join(", ");}updateBal();
@@ -124,7 +123,7 @@ function sendDM(){let i=document.getElementById('dmInput');if(!i.value)return;le
 function toggleDark(){document.body.classList.toggle('light');document.getElementById('darkSwitch').classList.toggle('on');localStorage.setItem('dark',document.body.classList.contains('light')?'off':'on')}
 function toggleAds(){document.getElementById('adsSwitch').classList.toggle('on');localStorage.setItem('hideAds',document.getElementById('adsSwitch').classList.contains('on'))}
 function toggleNotif(){document.getElementById('notifSwitch').classList.toggle('on')}
-function openInfo(t){let c={"about":"<h2>About</h2><p>5LIFE Chat TESTNET VERCEL - Wallet</p>","privacy":"<h2>Privacy</h2><p>Local storage only.</p>","terms":"<h2>Terms</h2><p>Testnet.</p>"}[t];document.getElementById('infoContent').innerHTML=c;document.getElementById('infoModal').style.display='block'}
+function openInfo(t){let c={"about":"<h2>About</h2><p>5LIFE Chat TESTNET VERCEL - Wallet FIXED</p>","privacy":"<h2>Privacy</h2><p>Local storage only.</p>","terms":"<h2>Terms</h2><p>Testnet.</p>"}[t];document.getElementById('infoContent').innerHTML=c;document.getElementById('infoModal').style.display='block'}
 function closeInfo(){document.getElementById('infoModal').style.display='none'}
 if(localStorage.getItem('walletActivated')=="true"){let btn=document.getElementById('activateBtn');if(btn){btn.innerText="✅ Wallet Activated - VERCEL v2.5";btn.disabled=true;document.getElementById('payStatus').style.display="block";document.getElementById('payStatus').innerHTML="✅ Wallet Activated - VERCEL v2.5"}}
 if(localStorage.getItem('lastCheckIn') && Date.now()-parseInt(localStorage.getItem('lastCheckIn')) < 86400000){let btn=document.getElementById('checkInBtn');if(btn){btn.disabled=true;btn.innerText="Claimed Today"}}
